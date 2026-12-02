@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" fill="none">
+  <rect width="1200" height="630" fill="#0B1220"/>
+  <circle cx="1020" cy="140" r="240" fill="#0052FF" fill-opacity="0.18"/>
+  <circle cx="180" cy="520" r="220" fill="#0EA5E9" fill-opacity="0.12"/>
+  <rect x="80" y="96" width="64" height="64" rx="16" fill="#0052FF"/>
+  <circle cx="112" cy="128" r="16" stroke="#FFFFFF" stroke-width="5"/>
+  <text x="80" y="250" fill="#FFFFFF" font-family="Arial, sans-serif" font-size="60" font-weight="700">Motobond Industries</text>
+  <text x="80" y="320" fill="#94A3B8" font-family="Arial, sans-serif" font-size="30">Precision Automotive Adhesive Tapes &amp; Roll Inventory Solutions</text>
+  <text x="80" y="420" fill="#38BDF8" font-family="Arial, sans-serif" font-size="24" font-weight="600">200+ Industrial SKUs  •  Tier 1 &amp; Tier 2 OEM Supply  •  Roll-Level Traceability</text>
+</svg>

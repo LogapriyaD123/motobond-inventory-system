@@ -1,0 +1,78 @@
+export const CATEGORY_THEMES = {
+  'Acrylic Foam': {
+    badge: 'bg-rose-100 text-rose-800 border-rose-200',
+    iconBg: 'bg-gradient-to-br from-rose-500 to-red-600 text-white shadow-rose-500/25',
+    bar: 'from-rose-600 to-orange-500',
+    borderHover: 'hover:border-rose-400 hover:shadow-rose-500/10',
+    topStrip: 'from-rose-500 via-red-500 to-amber-400',
+    ringColor: '#E11D48',
+    glow: 'bg-rose-500/15',
+  },
+  'Double-Sided PET': {
+    badge: 'bg-amber-100 text-amber-900 border-amber-200',
+    iconBg: 'bg-gradient-to-br from-amber-500 to-orange-600 text-white shadow-amber-500/25',
+    bar: 'from-amber-500 to-orange-500',
+    borderHover: 'hover:border-amber-400 hover:shadow-amber-500/10',
+    topStrip: 'from-yellow-400 via-amber-500 to-orange-500',
+    ringColor: '#D97706',
+    glow: 'bg-amber-500/15',
+  },
+  'High-Temp Masking': {
+    badge: 'bg-orange-100 text-orange-800 border-orange-200',
+    iconBg: 'bg-gradient-to-br from-orange-500 to-rose-600 text-white shadow-orange-500/25',
+    bar: 'from-orange-500 to-rose-600',
+    borderHover: 'hover:border-orange-400 hover:shadow-orange-500/10',
+    topStrip: 'from-orange-400 via-red-500 to-pink-500',
+    ringColor: '#EA580C',
+    glow: 'bg-orange-500/15',
+  },
+  'Wire Harness & NVH': {
+    badge: 'bg-violet-100 text-violet-800 border-violet-200',
+    iconBg: 'bg-gradient-to-br from-violet-500 to-fuchsia-600 text-white shadow-violet-500/25',
+    bar: 'from-violet-500 to-fuchsia-500',
+    borderHover: 'hover:border-violet-400 hover:shadow-violet-500/10',
+    topStrip: 'from-violet-500 via-purple-500 to-fuchsia-500',
+    ringColor: '#7C3AED',
+    glow: 'bg-violet-500/15',
+  },
+  'Die-Cut & Branding': {
+    badge: 'bg-fuchsia-100 text-fuchsia-800 border-fuchsia-200',
+    iconBg: 'bg-gradient-to-br from-fuchsia-500 to-pink-600 text-white shadow-fuchsia-500/25',
+    bar: 'from-fuchsia-500 to-pink-500',
+    borderHover: 'hover:border-fuchsia-400 hover:shadow-fuchsia-500/10',
+    topStrip: 'from-fuchsia-500 via-pink-500 to-rose-400',
+    ringColor: '#C026D3',
+    glow: 'bg-fuchsia-500/15',
+  },
+  'Thermal & EMI Shielding': {
+    badge: 'bg-emerald-100 text-emerald-800 border-emerald-200',
+    iconBg: 'bg-gradient-to-br from-emerald-500 to-teal-600 text-white shadow-emerald-500/25',
+    bar: 'from-emerald-500 to-teal-500',
+    borderHover: 'hover:border-emerald-400 hover:shadow-emerald-500/10',
+    topStrip: 'from-emerald-400 via-teal-500 to-cyan-500',
+    ringColor: '#059669',
+    glow: 'bg-emerald-500/15',
+  },
+  'Structural Bonding': {
+    badge: 'bg-teal-100 text-teal-800 border-teal-200',
+    iconBg: 'bg-gradient-to-br from-teal-500 to-cyan-600 text-white shadow-teal-500/25',
+    bar: 'from-teal-500 to-cyan-500',
+    borderHover: 'hover:border-teal-400 hover:shadow-teal-500/10',
+    topStrip: 'from-teal-400 via-cyan-500 to-emerald-400',
+    ringColor: '#0D9488',
+    glow: 'bg-teal-500/15',
+  },
+  'Surface Protection': {
+    badge: 'bg-indigo-100 text-indigo-800 border-indigo-200',
+    iconBg: 'bg-gradient-to-br from-indigo-500 to-violet-600 text-white shadow-indigo-500/25',
+    bar: 'from-indigo-500 to-violet-500',
+    borderHover: 'hover:border-indigo-400 hover:shadow-indigo-500/10',
+    topStrip: 'from-indigo-400 via-violet-500 to-purple-500',
+    ringColor: '#4F46E5',
+    glow: 'bg-indigo-500/15',
+  },
+};
+
+export function getCategoryTheme(category) {
+  return CATEGORY_THEMES[category] || CATEGORY_THEMES['Acrylic Foam'];
+}
