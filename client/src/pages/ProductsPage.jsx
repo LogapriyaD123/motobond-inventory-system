@@ -58,9 +58,9 @@ export default function ProductsPage({ showToast }) {
       />
 
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col justify-between gap-4 rounded-3xl bg-gradient-to-r from-[#0C0E14] via-[#3B1022] to-[#5C1D24] p-6 text-white shadow-lg md:flex-row md:items-center">
+        <div className="flex flex-col justify-between gap-4 rounded-3xl bg-gradient-to-r from-[#060714] via-[#131942] to-[#082F36] p-6 text-white shadow-lg md:flex-row md:items-center">
           <div>
-            <p className="text-xs font-bold uppercase tracking-widest text-amber-300">
+            <p className="text-xs font-bold uppercase tracking-widest text-emerald-300">
               Motobond Industries Catalog
             </p>
             <h1 className="mt-1 font-display text-3xl font-bold tracking-tight text-white">
@@ -72,7 +72,7 @@ export default function ProductsPage({ showToast }) {
           </div>
           <Link
             to="/employee"
-            className="inline-flex items-center gap-2 self-start rounded-xl bg-gradient-to-r from-rose-600 to-amber-500 px-4 py-2.5 text-sm font-semibold text-white shadow-md transition hover:brightness-110 md:self-auto"
+            className="inline-flex items-center gap-2 self-start rounded-xl bg-gradient-to-r from-indigo-600 to-emerald-500 px-4 py-2.5 text-sm font-semibold text-white shadow-md transition hover:brightness-110 md:self-auto"
           >
             <Layers className="h-4 w-4 text-white" />
             Manage / Cut Rolls in Employee Portal

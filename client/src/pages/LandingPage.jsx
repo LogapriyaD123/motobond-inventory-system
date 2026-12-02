@@ -21,8 +21,8 @@ import {
 } from 'lucide-react';
 import SeoHead from '../components/SeoHead';
 import {
+  AnimatedSlittingMachineGraphic,
   AutomotiveBlueprintGraphic,
-  RollVisualGraphic,
   TapeLayerStackGraphic,
 } from '../components/Graphics';
 import { getCategoryTheme } from '../utils/categoryTheme';
@@ -101,29 +101,29 @@ const INDUSTRIES = [
     title: 'Tier 1 Automotive OEMs',
     desc: 'Direct production-line supply for passenger vehicles, commercial trucks, and two-wheeler assembly plants.',
     metric: 'Zero-defect lot traceability',
-    gradient: 'from-rose-600 to-red-600',
-    tint: 'bg-rose-50/75 border-rose-200/80',
+    gradient: 'from-indigo-600 to-violet-600',
+    tint: 'bg-indigo-50/75 border-indigo-200/80',
   },
   {
     title: 'Tier 2 Component Suppliers',
     desc: 'Precision-cut roll lengths for molding houses, emblem stampers, mirror assemblies, and bumper sub-contractors.',
     metric: 'Custom lengths 15m to 200m',
-    gradient: 'from-amber-500 to-orange-600',
-    tint: 'bg-amber-50/75 border-amber-200/80',
+    gradient: 'from-cyan-500 to-teal-600',
+    tint: 'bg-cyan-50/75 border-cyan-200/80',
   },
   {
     title: 'EV Battery & Powertrain',
     desc: 'Dielectric Kapton, copper EMI grounding, and thermal interface tapes engineered for high-voltage packs.',
     metric: 'Up to 175°C thermal stability',
-    gradient: 'from-emerald-500 to-teal-600',
+    gradient: 'from-emerald-500 to-green-600',
     tint: 'bg-emerald-50/75 border-emerald-200/80',
   },
   {
     title: 'Exterior Branding & Graphics',
     desc: 'Weather-resistant permanent acrylic carriers for OEM striping, model badging, and protective sill decals.',
     metric: 'UV & salt-spray validated',
-    gradient: 'from-violet-600 to-fuchsia-600',
-    tint: 'bg-violet-50/75 border-violet-200/80',
+    gradient: 'from-amber-400 to-orange-500',
+    tint: 'bg-amber-50/75 border-amber-200/80',
   },
 ];
 
@@ -132,25 +132,25 @@ const CAPABILITIES = [
     title: '200+ Bulk Tape SKUs Ready to Cut',
     desc: 'Multi-vendor stocked portfolio spanning 6mm to 200mm widths across 8 industrial adhesive families.',
     icon: Layers,
-    iconBg: 'from-rose-500 to-red-600',
+    iconBg: 'from-indigo-500 to-violet-600',
   },
   {
     title: 'Exact-Metre Roll Cutting & Return',
     desc: 'Shop floor operators cut required metres from any roll while tracking remaining usable metres back on the shelf.',
     icon: Scissors,
-    iconBg: 'from-amber-500 to-orange-500',
+    iconBg: 'from-emerald-500 to-teal-600',
   },
   {
     title: 'Multi-Vendor Supply Resilience',
     desc: 'Dual- and triple-sourced critical SKUs across 12 qualified tape converters prevent Tier 1 line stoppages.',
     icon: Factory,
-    iconBg: 'from-emerald-500 to-teal-600',
+    iconBg: 'from-cyan-500 to-sky-600',
   },
   {
     title: 'Automated Low-Stock Governance',
     desc: 'Real-time threshold monitoring excludes damaged rolls and surfaces immediate replenishment alerts to procurement.',
     icon: Gauge,
-    iconBg: 'from-violet-500 to-fuchsia-600',
+    iconBg: 'from-amber-400 to-orange-500',
   },
 ];
 
@@ -225,46 +225,46 @@ export default function LandingPage({ showToast }) {
         path="/"
       />
 
-      {/* Motorsport Crimson & Carbon Obsidian Hero Section */}
-      <section className="relative overflow-hidden bg-[#0B0D14] text-white">
+      {/* Deep Space Indigo & Neon Emerald Animated Hero */}
+      <section className="relative overflow-hidden bg-[#060714] text-white">
         <div
           className="pointer-events-none absolute inset-0"
           style={{
             backgroundImage:
-              'radial-gradient(circle at 82% 18%, rgba(225, 29, 72, 0.38), transparent 42%), radial-gradient(circle at 18% 82%, rgba(245, 158, 11, 0.24), transparent 45%), radial-gradient(circle at 50% 95%, rgba(139, 92, 246, 0.22), transparent 45%)',
+              'radial-gradient(circle at 80% 18%, rgba(99, 102, 241, 0.36), transparent 42%), radial-gradient(circle at 18% 82%, rgba(16, 185, 129, 0.24), transparent 45%), radial-gradient(circle at 52% 95%, rgba(6, 182, 212, 0.18), transparent 45%)',
           }}
         />
-        <div className="relative mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:grid lg:grid-cols-12 lg:items-center lg:gap-12 lg:px-8 lg:py-24">
-          <div className="lg:col-span-7">
-            <div className="inline-flex items-center gap-2 rounded-full border border-rose-400/35 bg-gradient-to-r from-rose-500/20 via-amber-500/15 to-violet-500/20 px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-amber-200 backdrop-blur-sm">
-              <span className="h-2 w-2 rounded-full bg-emerald-400 shadow-sm shadow-emerald-400" />
+        <div className="relative mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:grid lg:grid-cols-12 lg:items-center lg:gap-12 lg:px-8 lg:py-24">
+          <div className="lg:col-span-6">
+            <div className="inline-flex items-center gap-2 rounded-full border border-emerald-400/35 bg-gradient-to-r from-indigo-500/20 via-emerald-500/15 to-cyan-500/20 px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-emerald-200 backdrop-blur-sm">
+              <span className="h-2 w-2 animate-ping rounded-full bg-emerald-400" />
               Tier 1 &amp; Tier 2 Automotive Supply Partner
             </div>
             <h1 className="mt-6 font-display text-4xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-6xl lg:leading-[1.08]">
               Precision Automotive Bonding.{' '}
-              <span className="bg-gradient-to-r from-amber-300 via-rose-400 to-fuchsia-400 bg-clip-text text-transparent">
+              <span className="animate-gradient-x bg-gradient-to-r from-emerald-300 via-cyan-300 to-indigo-400 bg-clip-text text-transparent">
                 Every Metre Tracked.
               </span>
             </h1>
-            <p className="mt-6 max-w-2xl text-lg leading-relaxed text-slate-300">
+            <p className="mt-6 max-w-xl text-lg leading-relaxed text-slate-300">
               Motobond Industries delivers over 200 engineered adhesive tape grades for automotive
               branding, stickering, structural mounting, and EV assembly—backed by real-time
               roll-level inventory control from receipt to custom shop-floor cutting.
             </p>
 
-            <div className="mt-9 flex flex-wrap items-center gap-3.5">
+            <div className="mt-8 flex flex-wrap items-center gap-3.5">
               <Link
                 to="/products"
-                className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-rose-600 via-red-600 to-orange-500 px-6 py-3.5 text-sm font-semibold text-white shadow-lg shadow-rose-600/30 transition hover:brightness-110"
+                className="animate-gradient-x inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-indigo-600 via-violet-600 to-emerald-500 px-6 py-3.5 text-sm font-semibold text-white shadow-lg shadow-indigo-600/30 transition hover:scale-[1.02]"
               >
                 Explore 200+ Tape SKUs
                 <ArrowRight className="h-4 w-4" />
               </Link>
               <Link
                 to="/employee"
-                className="inline-flex items-center gap-2 rounded-xl border border-teal-400/40 bg-teal-500/15 px-5 py-3.5 text-sm font-semibold text-teal-100 transition hover:border-teal-300 hover:bg-teal-500/25"
+                className="inline-flex items-center gap-2 rounded-xl border border-emerald-400/40 bg-emerald-500/15 px-5 py-3.5 text-sm font-semibold text-emerald-100 transition hover:border-emerald-300 hover:bg-emerald-500/25"
               >
-                <Layers className="h-4 w-4 text-teal-300" />
+                <Layers className="h-4 w-4 text-emerald-300" />
                 Employee Portal
               </Link>
               <Link
@@ -275,79 +275,47 @@ export default function LandingPage({ showToast }) {
                 Admin Portal
               </Link>
             </div>
+
+            {/* Live KPI Strip */}
+            <div className="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-4">
+              <div className="rounded-2xl border border-white/10 bg-white/5 p-3.5 backdrop-blur-sm">
+                <p className="text-[11px] text-indigo-200">Active SKUs</p>
+                <p className="mt-0.5 font-display text-xl font-bold tabular-nums text-white">
+                  {liveStats.totalProducts}+
+                </p>
+              </div>
+              <div className="rounded-2xl border border-white/10 bg-white/5 p-3.5 backdrop-blur-sm">
+                <p className="text-[11px] text-emerald-200">Rolls on Shelf</p>
+                <p className="mt-0.5 font-display text-xl font-bold tabular-nums text-emerald-300">
+                  {liveStats.totalAvailableRolls.toLocaleString('en-IN')}
+                </p>
+              </div>
+              <div className="rounded-2xl border border-white/10 bg-white/5 p-3.5 backdrop-blur-sm">
+                <p className="text-[11px] text-cyan-200">Usable Stock</p>
+                <p className="mt-0.5 font-display text-xl font-bold tabular-nums text-cyan-300">
+                  {formatMetres(liveStats.totalAvailableMetres)}
+                </p>
+              </div>
+              <div className="rounded-2xl border border-white/10 bg-white/5 p-3.5 backdrop-blur-sm">
+                <p className="text-[11px] text-amber-200">Vendors</p>
+                <p className="mt-0.5 font-display text-xl font-bold tabular-nums text-amber-300">
+                  {liveStats.activeVendorsCount}
+                </p>
+              </div>
+            </div>
           </div>
 
-          {/* Right-side Architectural Live Inventory & Roll Graphic Card */}
-          <div className="mt-12 lg:col-span-5 lg:mt-0">
-            <div className="rounded-3xl border border-white/15 bg-zinc-950/75 p-6 shadow-2xl backdrop-blur-xl">
-              <div className="flex items-center justify-between border-b border-white/10 pb-4">
-                <div>
-                  <p className="text-xs font-semibold uppercase tracking-wider text-amber-300">
-                    Motobond Live Plant Telemetry
-                  </p>
-                  <p className="mt-0.5 text-sm font-semibold text-white">Oragadam Slitting &amp; Stores Hub</p>
-                </div>
-                <span className="rounded-full border border-emerald-400/30 bg-emerald-500/20 px-3 py-1 text-xs font-semibold text-emerald-300">
-                  Live DB Sync
-                </span>
-              </div>
-
-              <div className="mt-5 grid grid-cols-2 gap-3.5">
-                <div className="rounded-2xl border border-rose-500/30 bg-gradient-to-br from-rose-500/15 to-red-500/10 p-4">
-                  <p className="text-xs text-rose-200">Active Tape SKUs</p>
-                  <p className="mt-1 font-display text-2xl font-bold tabular-nums text-white">
-                    {liveStats.totalProducts}+
-                  </p>
-                </div>
-                <div className="rounded-2xl border border-amber-500/30 bg-gradient-to-br from-amber-500/15 to-orange-500/10 p-4">
-                  <p className="text-xs text-amber-200">Rolls on Shelf</p>
-                  <p className="mt-1 font-display text-2xl font-bold tabular-nums text-amber-300">
-                    {liveStats.totalAvailableRolls.toLocaleString('en-IN')}
-                  </p>
-                </div>
-                <div className="rounded-2xl border border-emerald-500/30 bg-gradient-to-br from-emerald-500/15 to-teal-500/10 p-4">
-                  <p className="text-xs text-emerald-200">Usable Inventory</p>
-                  <p className="mt-1 font-display text-2xl font-bold tabular-nums text-emerald-300">
-                    {formatMetres(liveStats.totalAvailableMetres)}
-                  </p>
-                </div>
-                <div className="rounded-2xl border border-violet-500/30 bg-gradient-to-br from-violet-500/15 to-fuchsia-500/10 p-4">
-                  <p className="text-xs text-violet-200">Qualified Vendors</p>
-                  <p className="mt-1 font-display text-2xl font-bold tabular-nums text-violet-300">
-                    {liveStats.activeVendorsCount}
-                  </p>
-                </div>
-              </div>
-
-              {/* Roll Cutting Graphic Visual */}
-              <div className="mt-5 flex items-center gap-4 rounded-2xl border border-rose-400/25 bg-gradient-to-r from-rose-950/60 to-amber-950/50 p-4">
-                <RollVisualGraphic
-                  remainingLength={65}
-                  originalLength={100}
-                  status="partially_used"
-                  accentColor="#F43F5E"
-                  size={78}
-                />
-                <div className="min-w-0 flex-1">
-                  <div className="flex items-center justify-between text-xs font-semibold text-amber-300">
-                    <span>Roll Traceability</span>
-                    <span className="tabular-nums">100 m → 65 m</span>
-                  </div>
-                  <div className="mt-2 h-2 w-full overflow-hidden rounded-full bg-zinc-800">
-                    <div className="h-full w-[65%] rounded-full bg-gradient-to-r from-rose-500 via-amber-400 to-emerald-400" />
-                  </div>
-                  <p className="mt-2 text-xs leading-snug text-slate-300">
-                    Cut 35 m for Tier-1 exterior trim; 65 m automatically retained on shelf.
-                  </p>
-                </div>
-              </div>
+          {/* Right-side Animated Floating Slitting & Roll Conversion Graphic */}
+          <div className="mt-12 lg:col-span-6 lg:mt-0">
+            <div className="animate-float-slow">
+              <AnimatedSlittingMachineGraphic />
             </div>
           </div>
         </div>
       </section>
 
       {/* Interactive Vehicle Bonding Map Graphic Section */}
-      <section className="border-b border-slate-200 bg-gradient-to-b from-stone-50 to-white py-16">
+      <section className="border-b border-slate-200 bg-gradient-to-b from-slate-50 to-white py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid items-center gap-8 lg:grid-cols-12">
             <div className="lg:col-span-7">
@@ -359,7 +327,7 @@ export default function LandingPage({ showToast }) {
 
             <div className="space-y-5 lg:col-span-5">
               <div>
-                <p className="text-xs font-bold uppercase tracking-widest text-rose-600">
+                <p className="text-xs font-bold uppercase tracking-widest text-indigo-600">
                   Interactive Application Guide
                 </p>
                 <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-slate-950">
@@ -367,7 +335,7 @@ export default function LandingPage({ showToast }) {
                 </h2>
               </div>
 
-              <div className="relative overflow-hidden rounded-3xl border border-slate-200 bg-white p-6 shadow-md">
+              <div className="relative overflow-hidden rounded-3xl border border-slate-200 bg-white p-6 shadow-md transition duration-300">
                 <div
                   className={`absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r ${selectedZoneTheme.topStrip}`}
                 />
@@ -393,7 +361,7 @@ export default function LandingPage({ showToast }) {
                   </span>
                   <Link
                     to={`/products?category=${encodeURIComponent(selectedZoneCategory.name)}`}
-                    className="inline-flex items-center gap-1.5 text-sm font-bold text-rose-600 hover:text-rose-700"
+                    className="inline-flex items-center gap-1.5 text-sm font-bold text-indigo-600 hover:text-indigo-700"
                   >
                     Browse SKUs
                     <ArrowRight className="h-4 w-4" />
@@ -415,7 +383,7 @@ export default function LandingPage({ showToast }) {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div>
-              <p className="text-xs font-bold uppercase tracking-widest text-rose-600">
+              <p className="text-xs font-bold uppercase tracking-widest text-indigo-600">
                 Product Portfolio
               </p>
               <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-slate-950 sm:text-4xl">
@@ -428,7 +396,7 @@ export default function LandingPage({ showToast }) {
             </div>
             <Link
               to="/products"
-              className="inline-flex items-center gap-1.5 rounded-xl bg-rose-50 px-4 py-2.5 text-sm font-semibold text-rose-700 transition hover:bg-rose-100"
+              className="inline-flex items-center gap-1.5 rounded-xl bg-indigo-50 px-4 py-2.5 text-sm font-semibold text-indigo-700 transition hover:bg-indigo-100"
             >
               View full 200+ SKU catalog
               <ArrowRight className="h-4 w-4" />
@@ -443,7 +411,7 @@ export default function LandingPage({ showToast }) {
                 <Link
                   key={cat.name}
                   to={`/products?category=${encodeURIComponent(cat.name)}`}
-                  className={`group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-slate-200 bg-white p-6 transition hover:-translate-y-1 hover:shadow-xl ${theme.borderHover}`}
+                  className={`group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-slate-200 bg-white p-6 transition duration-300 hover:-translate-y-1.5 hover:shadow-xl ${theme.borderHover}`}
                 >
                   <div
                     className={`absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r ${theme.topStrip}`}
@@ -451,7 +419,7 @@ export default function LandingPage({ showToast }) {
                   <div>
                     <div className="flex items-center justify-between">
                       <div
-                        className={`flex h-12 w-12 items-center justify-center rounded-2xl shadow-md transition group-hover:scale-105 ${theme.iconBg}`}
+                        className={`flex h-12 w-12 items-center justify-center rounded-2xl shadow-md transition duration-300 group-hover:scale-110 group-hover:rotate-3 ${theme.iconBg}`}
                       >
                         <Icon className="h-6 w-6" />
                       </div>
@@ -467,7 +435,7 @@ export default function LandingPage({ showToast }) {
                   </div>
                   <div className="mt-5 flex items-center justify-between border-t border-slate-100 pt-4 text-xs font-medium text-slate-500">
                     <span>{cat.spec}</span>
-                    <ArrowRight className="h-4 w-4 text-slate-400 transition group-hover:translate-x-1 group-hover:text-rose-600" />
+                    <ArrowRight className="h-4 w-4 text-slate-400 transition group-hover:translate-x-1 group-hover:text-indigo-600" />
                   </div>
                 </Link>
               );
@@ -479,11 +447,11 @@ export default function LandingPage({ showToast }) {
       {/* Colorful Industries Served */}
       <section
         id="industries"
-        className="border-y border-slate-200 bg-gradient-to-br from-stone-50 via-rose-50/40 to-amber-50/40 py-20"
+        className="border-y border-slate-200 bg-gradient-to-br from-slate-50 via-indigo-50/40 to-emerald-50/40 py-20"
       >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="max-w-2xl">
-            <p className="text-xs font-bold uppercase tracking-widest text-rose-600">
+            <p className="text-xs font-bold uppercase tracking-widest text-indigo-600">
               Industries Served
             </p>
             <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-slate-950 sm:text-4xl">
@@ -498,7 +466,7 @@ export default function LandingPage({ showToast }) {
             {INDUSTRIES.map((item) => (
               <div
                 key={item.title}
-                className={`flex flex-col justify-between rounded-2xl border p-6 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md ${item.tint}`}
+                className={`flex flex-col justify-between rounded-2xl border p-6 shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-md ${item.tint}`}
               >
                 <div>
                   <div
@@ -524,7 +492,7 @@ export default function LandingPage({ showToast }) {
           <div className="grid gap-12 lg:grid-cols-12 lg:items-center">
             <div className="space-y-6 lg:col-span-5">
               <div>
-                <p className="text-xs font-bold uppercase tracking-widest text-rose-600">
+                <p className="text-xs font-bold uppercase tracking-widest text-indigo-600">
                   Operational Capabilities
                 </p>
                 <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-slate-950 sm:text-4xl">
@@ -542,14 +510,14 @@ export default function LandingPage({ showToast }) {
               <div className="flex flex-wrap gap-3">
                 <Link
                   to="/employee"
-                  className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-teal-600 to-emerald-600 px-5 py-3 text-sm font-semibold text-white shadow-md shadow-teal-500/20 transition hover:brightness-110"
+                  className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 px-5 py-3 text-sm font-semibold text-white shadow-md shadow-emerald-500/20 transition hover:brightness-110"
                 >
                   Launch Employee Portal
                   <ArrowRight className="h-4 w-4" />
                 </Link>
                 <Link
                   to="/admin"
-                  className="inline-flex items-center gap-2 rounded-xl border border-rose-200 bg-rose-50 px-5 py-3 text-sm font-semibold text-rose-700 transition hover:bg-rose-100"
+                  className="inline-flex items-center gap-2 rounded-xl border border-indigo-200 bg-indigo-50 px-5 py-3 text-sm font-semibold text-indigo-700 transition hover:bg-indigo-100"
                 >
                   Launch Admin Portal
                 </Link>
@@ -562,7 +530,7 @@ export default function LandingPage({ showToast }) {
                 return (
                   <div
                     key={cap.title}
-                    className="rounded-3xl border border-slate-200 bg-gradient-to-br from-white to-stone-50 p-6 shadow-xs transition hover:-translate-y-0.5 hover:border-rose-300 hover:shadow-lg"
+                    className="rounded-3xl border border-slate-200 bg-gradient-to-br from-white to-slate-50 p-6 shadow-xs transition duration-300 hover:-translate-y-1 hover:border-indigo-300 hover:shadow-lg"
                   >
                     <div
                       className={`flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br ${cap.iconBg} text-white shadow-md`}
@@ -579,15 +547,15 @@ export default function LandingPage({ showToast }) {
         </div>
       </section>
 
-      {/* Vibrant Contact & Enquiry Section */}
+      {/* Contact & Enquiry Section */}
       <section
         id="contact"
-        className="border-t border-slate-200 bg-gradient-to-br from-stone-50 via-rose-50/45 to-amber-50/50 py-20"
+        className="border-t border-slate-200 bg-gradient-to-br from-slate-50 via-indigo-50/45 to-emerald-50/45 py-20"
       >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid gap-12 lg:grid-cols-12">
             <div className="lg:col-span-5">
-              <p className="text-xs font-bold uppercase tracking-widest text-rose-600">
+              <p className="text-xs font-bold uppercase tracking-widest text-indigo-600">
                 B2B Procurement Desk
               </p>
               <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-slate-950">
@@ -598,9 +566,9 @@ export default function LandingPage({ showToast }) {
                 Our engineering sales desk responds within one business day.
               </p>
 
-              <div className="mt-8 space-y-5 rounded-3xl border border-rose-200/70 bg-white p-6 shadow-sm">
+              <div className="mt-8 space-y-5 rounded-3xl border border-indigo-200/70 bg-white p-6 shadow-sm">
                 <div className="flex items-start gap-3.5">
-                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-rose-100 text-rose-600">
+                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-indigo-100 text-indigo-600">
                     <MapPin className="h-4 w-4" />
                   </div>
                   <div>
@@ -611,7 +579,7 @@ export default function LandingPage({ showToast }) {
                   </div>
                 </div>
                 <div className="flex items-start gap-3.5">
-                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-amber-100 text-amber-600">
+                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-emerald-100 text-emerald-600">
                     <Phone className="h-4 w-4" />
                   </div>
                   <div>
@@ -620,7 +588,7 @@ export default function LandingPage({ showToast }) {
                   </div>
                 </div>
                 <div className="flex items-start gap-3.5">
-                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-emerald-100 text-emerald-600">
+                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-cyan-100 text-cyan-600">
                     <Mail className="h-4 w-4" />
                   </div>
                   <div>
@@ -636,7 +604,7 @@ export default function LandingPage({ showToast }) {
                 onSubmit={handleEnquirySubmit}
                 className="relative overflow-hidden rounded-3xl border border-slate-200 bg-white p-6 shadow-lg sm:p-8"
               >
-                <div className="absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r from-rose-600 via-amber-500 to-emerald-500" />
+                <div className="absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r from-indigo-600 via-cyan-500 to-emerald-500" />
                 <div className="grid gap-5 sm:grid-cols-2">
                   <div>
                     <label className="block text-xs font-semibold uppercase tracking-wide text-slate-600">
@@ -648,7 +616,7 @@ export default function LandingPage({ showToast }) {
                       value={enquiryForm.name}
                       onChange={(e) => setEnquiryForm({ ...enquiryForm, name: e.target.value })}
                       placeholder="e.g., Arjun Deshmukh"
-                      className="mt-1.5 w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm outline-none transition focus:border-rose-600 focus:ring-2 focus:ring-rose-600/15"
+                      className="mt-1.5 w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm outline-none transition focus:border-indigo-600 focus:ring-2 focus:ring-indigo-600/15"
                     />
                   </div>
                   <div>
@@ -661,7 +629,7 @@ export default function LandingPage({ showToast }) {
                       value={enquiryForm.company}
                       onChange={(e) => setEnquiryForm({ ...enquiryForm, company: e.target.value })}
                       placeholder="Tier 1 / Tier 2 Automotive Supplier"
-                      className="mt-1.5 w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm outline-none transition focus:border-rose-600 focus:ring-2 focus:ring-rose-600/15"
+                      className="mt-1.5 w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm outline-none transition focus:border-indigo-600 focus:ring-2 focus:ring-indigo-600/15"
                     />
                   </div>
                   <div>
@@ -674,7 +642,7 @@ export default function LandingPage({ showToast }) {
                       value={enquiryForm.email}
                       onChange={(e) => setEnquiryForm({ ...enquiryForm, email: e.target.value })}
                       placeholder="procurement@company.com"
-                      className="mt-1.5 w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm outline-none transition focus:border-rose-600 focus:ring-2 focus:ring-rose-600/15"
+                      className="mt-1.5 w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm outline-none transition focus:border-indigo-600 focus:ring-2 focus:ring-indigo-600/15"
                     />
                   </div>
                   <div>
@@ -686,7 +654,7 @@ export default function LandingPage({ showToast }) {
                       value={enquiryForm.phone}
                       onChange={(e) => setEnquiryForm({ ...enquiryForm, phone: e.target.value })}
                       placeholder="+91 98XXX XXXXX"
-                      className="mt-1.5 w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm outline-none transition focus:border-rose-600 focus:ring-2 focus:ring-rose-600/15"
+                      className="mt-1.5 w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm outline-none transition focus:border-indigo-600 focus:ring-2 focus:ring-indigo-600/15"
                     />
                   </div>
                   <div>
@@ -696,7 +664,7 @@ export default function LandingPage({ showToast }) {
                     <select
                       value={enquiryForm.tapeCategory}
                       onChange={(e) => setEnquiryForm({ ...enquiryForm, tapeCategory: e.target.value })}
-                      className="mt-1.5 w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm outline-none transition focus:border-rose-600 focus:ring-2 focus:ring-rose-600/15"
+                      className="mt-1.5 w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm outline-none transition focus:border-indigo-600 focus:ring-2 focus:ring-indigo-600/15"
                     >
                       {TAPE_CATEGORIES.map((c) => (
                         <option key={c.name} value={c.name}>
@@ -716,7 +684,7 @@ export default function LandingPage({ showToast }) {
                         setEnquiryForm({ ...enquiryForm, estimatedMonthlyVolume: e.target.value })
                       }
                       placeholder="e.g., 10,000 metres / month"
-                      className="mt-1.5 w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm outline-none transition focus:border-rose-600 focus:ring-2 focus:ring-rose-600/15"
+                      className="mt-1.5 w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm outline-none transition focus:border-indigo-600 focus:ring-2 focus:ring-indigo-600/15"
                     />
                   </div>
                 </div>
@@ -731,7 +699,7 @@ export default function LandingPage({ showToast }) {
                     value={enquiryForm.message}
                     onChange={(e) => setEnquiryForm({ ...enquiryForm, message: e.target.value })}
                     placeholder="Specify substrate materials, width (mm), temperature exposure, or delivery schedule..."
-                    className="mt-1.5 w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm outline-none transition focus:border-rose-600 focus:ring-2 focus:ring-rose-600/15"
+                    className="mt-1.5 w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm outline-none transition focus:border-indigo-600 focus:ring-2 focus:ring-indigo-600/15"
                   />
                 </div>
 
@@ -742,7 +710,7 @@ export default function LandingPage({ showToast }) {
                   <button
                     type="submit"
                     disabled={submitting}
-                    className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-rose-600 to-orange-500 px-6 py-3 text-sm font-semibold text-white shadow-md shadow-rose-500/20 transition hover:brightness-110 disabled:opacity-60"
+                    className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-indigo-600 to-emerald-500 px-6 py-3 text-sm font-semibold text-white shadow-md shadow-indigo-500/20 transition hover:brightness-110 disabled:opacity-60"
                   >
                     <Send className="h-4 w-4" />
                     {submitting ? 'Submitting...' : 'Submit Enquiry'}

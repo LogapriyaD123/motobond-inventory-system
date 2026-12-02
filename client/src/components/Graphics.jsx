@@ -1,15 +1,100 @@
 /**
- * Bespoke industrial SVG illustrations for Motobond Industries:
- * - Dynamic concentric tape roll visualizer (shrinks live as tape is cut)
- * - Automotive bonding blueprint SVG showing tape zones on a modern EV/SUV
- * - Multi-layer adhesive tape engineering cross-section graphic
+ * Bespoke animated SVG illustrations for Motobond Industries:
+ * - AnimatedSlittingMachineGraphic: Rotating jumbo roll, flowing tape web, laser slitter & rewinding cores
+ * - RollVisualGraphic: Dynamic concentric tape roll visualizer with rotating core ticks
+ * - AutomotiveBlueprintGraphic: Interactive vehicle bonding map with pulsing radar hotspots
+ * - TapeLayerStackGraphic: Multi-layer adhesive tape cross-section
  */
+
+export function AnimatedSlittingMachineGraphic() {
+  return (
+    <div className="relative overflow-hidden rounded-3xl border border-indigo-400/25 bg-[#090C1D]/90 p-5 shadow-2xl backdrop-blur-xl">
+      <div className="flex items-center justify-between border-b border-white/10 pb-3">
+        <div>
+          <p className="text-[11px] font-bold uppercase tracking-widest text-emerald-400">
+            Live Slitting &amp; Winding Line
+          </p>
+          <p className="text-xs font-semibold text-white">Precision Roll Conversion Simulation</p>
+        </div>
+        <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/20 px-2.5 py-1 text-[11px] font-semibold text-emerald-300">
+          <span className="h-2 w-2 animate-ping rounded-full bg-emerald-400" />
+          Active
+        </span>
+      </div>
+
+      <svg viewBox="0 0 420 190" className="mt-3 w-full" fill="none">
+        <defs>
+          <linearGradient id="jumboGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stopColor="#6366F1" />
+            <stop offset="100%" stopColor="#10B981" />
+          </linearGradient>
+          <linearGradient id="webGrad" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stopColor="#818CF8" />
+            <stop offset="50%" stopColor="#34D399" />
+            <stop offset="100%" stopColor="#FBBF24" />
+          </linearGradient>
+        </defs>
+
+        {/* Machine Base Frame */}
+        <rect x="20" y="150" width="380" height="16" rx="8" fill="#1E293B" stroke="#334155" />
+
+        {/* Master Jumbo Roll (Left, Spinning) */}
+        <g className="animate-spin-slow">
+          <circle cx="88" cy="88" r="48" fill="#6366F1" fillOpacity="0.18" stroke="url(#jumboGrad)" strokeWidth="10" />
+          <circle cx="88" cy="88" r="32" stroke="#818CF8" strokeOpacity="0.4" strokeWidth="1.5" strokeDasharray="6 4" />
+          <circle cx="88" cy="88" r="18" fill="#0F172A" stroke="#E2E8F0" strokeWidth="2.5" />
+          <line x1="88" y1="70" x2="88" y2="106" stroke="#34D399" strokeWidth="2" />
+          <line x1="70" y1="88" x2="106" y2="88" stroke="#34D399" strokeWidth="2" />
+        </g>
+
+        {/* Guide Rollers */}
+        <circle cx="176" cy="54" r="10" fill="#1E293B" stroke="#38BDF8" strokeWidth="2" />
+        <circle cx="242" cy="116" r="10" fill="#1E293B" stroke="#38BDF8" strokeWidth="2" />
+
+        {/* Animated Flowing Tape Web */}
+        <path
+          d="M 118 48 L 176 44 L 242 126 L 328 74"
+          stroke="url(#webGrad)"
+          strokeWidth="5"
+          strokeLinecap="round"
+          className="animate-tape-flow"
+        />
+
+        {/* Laser Precision Slitter Blade */}
+        <line x1="210" y1="24" x2="210" y2="146" stroke="#FBBF24" strokeWidth="1.5" strokeDasharray="3 3" />
+        <rect x="198" y="20" width="24" height="14" rx="4" fill="#F59E0B" />
+        <text x="210" y="30" textAnchor="middle" fill="#0F172A" fontSize="7" fontWeight="800">
+          CUT
+        </text>
+
+        {/* Finished Winding Roll (Right, Spinning) */}
+        <g className="animate-spin-slow">
+          <circle cx="332" cy="96" r="36" fill="#10B981" fillOpacity="0.18" stroke="#10B981" strokeWidth="8" />
+          <circle cx="332" cy="96" r="15" fill="#0F172A" stroke="#FBBF24" strokeWidth="2.5" />
+          <line x1="332" y1="81" x2="332" y2="111" stroke="#FBBF24" strokeWidth="2" />
+          <line x1="317" y1="96" x2="347" y2="96" stroke="#FBBF24" strokeWidth="2" />
+        </g>
+
+        {/* Labels */}
+        <text x="88" y="178" textAnchor="middle" fill="#94A3B8" fontSize="9" fontWeight="600">
+          JUMBO ROLL
+        </text>
+        <text x="210" y="178" textAnchor="middle" fill="#FBBF24" fontSize="9" fontWeight="700">
+          EXACT-METRE SLIT
+        </text>
+        <text x="332" y="178" textAnchor="middle" fill="#34D399" fontSize="9" fontWeight="600">
+          SHELF ROLL
+        </text>
+      </svg>
+    </div>
+  );
+}
 
 export function RollVisualGraphic({
   remainingLength = 65,
   originalLength = 100,
   status = 'partially_used',
-  accentColor = '#E11D48',
+  accentColor = '#6366F1',
   size = 112,
 }) {
   const ratio = originalLength > 0 ? Math.max(0, Math.min(1, remainingLength / originalLength)) : 0;
@@ -35,7 +120,7 @@ export function RollVisualGraphic({
       <defs>
         <linearGradient id={gradId} x1="0%" y1="0%" x2="100%" y2="100%">
           <stop offset="0%" stopColor={strokeColor} stopOpacity="0.95" />
-          <stop offset="100%" stopColor="#F59E0B" stopOpacity="0.9" />
+          <stop offset="100%" stopColor="#10B981" stopOpacity="0.9" />
         </linearGradient>
       </defs>
 
@@ -58,41 +143,45 @@ export function RollVisualGraphic({
           fill={fillRing}
           stroke={isDamaged ? '#E11D48' : `url(#${gradId})`}
           strokeWidth={Math.max(4, ratio * 16)}
+          className="transition-all duration-500"
         />
       )}
 
-      {/* Concentric layer lines */}
+      {/* Rotating concentric alignment ring */}
       {ratio > 0.35 && !isDamaged && (
         <circle
           cx="60"
           cy="60"
           r={coreRadius + ratio * maxTapeThickness * 0.55}
           stroke={strokeColor}
-          strokeOpacity="0.3"
-          strokeWidth="1"
+          strokeOpacity="0.38"
+          strokeWidth="1.2"
+          strokeDasharray="6 4"
+          className="animate-spin-slow"
         />
       )}
 
-      {/* Tail strip peeling off */}
+      {/* Animated peeling tail strip */}
       {!isDepleted && (
         <path
           d={`M ${60 + outerRadius - 2} 60 L 112 60`}
           stroke={strokeColor}
           strokeWidth="4"
           strokeLinecap="round"
+          className={!isDamaged ? 'animate-tape-flow' : ''}
         />
       )}
 
       {/* Inner Core */}
-      <circle cx="60" cy="60" r={coreRadius} fill="#FFFFFF" stroke="#27272A" strokeWidth="3" />
-      <circle cx="60" cy="60" r="10" fill="#F4F4F5" stroke="#A1A1AA" strokeWidth="1.2" />
+      <circle cx="60" cy="60" r={coreRadius} fill="#FFFFFF" stroke="#1E293B" strokeWidth="3" />
+      <circle cx="60" cy="60" r="10" fill="#F8FAFC" stroke="#94A3B8" strokeWidth="1.2" />
 
       {/* Center percentage label */}
       <text
         x="60"
         y="63"
         textAnchor="middle"
-        fill={isDamaged ? '#BE123C' : '#09090B'}
+        fill={isDamaged ? '#BE123C' : '#0F172A'}
         fontSize="9.5"
         fontWeight="700"
         fontFamily="Inter, sans-serif"
@@ -110,7 +199,7 @@ export function AutomotiveBlueprintGraphic({ activeZone, onSelectZone }) {
       label: 'Side Molding & Cladding',
       cx: 265,
       cy: 172,
-      color: '#E11D48',
+      color: '#6366F1',
       badge: 'ACF',
     },
     {
@@ -126,7 +215,7 @@ export function AutomotiveBlueprintGraphic({ activeZone, onSelectZone }) {
       label: 'Emblems & Instrument Cluster',
       cx: 132,
       cy: 142,
-      color: '#F59E0B',
+      color: '#06B6D4',
       badge: 'PET',
     },
     {
@@ -142,7 +231,7 @@ export function AutomotiveBlueprintGraphic({ activeZone, onSelectZone }) {
       label: 'OEM Paint & Clearcoat',
       cx: 458,
       cy: 122,
-      color: '#F97316',
+      color: '#F59E0B',
       badge: 'HTM',
     },
     {
@@ -156,39 +245,39 @@ export function AutomotiveBlueprintGraphic({ activeZone, onSelectZone }) {
   ];
 
   return (
-    <div className="relative overflow-hidden rounded-3xl border border-rose-500/20 bg-gradient-to-br from-[#0D0F17] via-[#1E1326] to-[#121622] p-6 text-white shadow-2xl">
+    <div className="relative overflow-hidden rounded-3xl border border-indigo-400/25 bg-gradient-to-br from-[#060714] via-[#111536] to-[#081D26] p-6 text-white shadow-2xl">
       <div
         className="pointer-events-none absolute inset-0 opacity-30"
         style={{
           backgroundImage:
-            'linear-gradient(rgba(251,113,133,0.12) 1px, transparent 1px), linear-gradient(90deg, rgba(245,158,11,0.12) 1px, transparent 1px)',
+            'linear-gradient(rgba(99,102,241,0.14) 1px, transparent 1px), linear-gradient(90deg, rgba(16,185,129,0.12) 1px, transparent 1px)',
           backgroundSize: '28px 28px',
         }}
       />
 
       <div className="relative flex flex-wrap items-center justify-between gap-2">
         <div>
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-rose-500/20 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-rose-300">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/20 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-emerald-300">
             Interactive Vehicle Bonding Map
           </span>
           <h3 className="mt-2 font-display text-lg font-bold text-white">
             Where Motobond Tapes Engineer Modern Vehicles
           </h3>
         </div>
-        <span className="text-xs text-slate-400">Click any hotspot to inspect tape grade</span>
+        <span className="text-xs text-slate-400">Click any pulsing hotspot</span>
       </div>
 
       <div className="relative mt-4">
         <svg viewBox="0 0 620 260" className="w-full" fill="none">
           <defs>
             <linearGradient id="carBodyGrad" x1="60" y1="70" x2="540" y2="210" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stopColor="#9F1239" stopOpacity="0.65" />
-              <stop offset="50%" stopColor="#D97706" stopOpacity="0.45" />
-              <stop offset="100%" stopColor="#6D28D9" stopOpacity="0.55" />
+              <stop offset="0%" stopColor="#4338CA" stopOpacity="0.65" />
+              <stop offset="50%" stopColor="#0891B2" stopOpacity="0.45" />
+              <stop offset="100%" stopColor="#059669" stopOpacity="0.55" />
             </linearGradient>
             <linearGradient id="batteryGlow" x1="200" y1="190" x2="420" y2="190" gradientUnits="userSpaceOnUse">
               <stop offset="0%" stopColor="#10B981" />
-              <stop offset="100%" stopColor="#F59E0B" />
+              <stop offset="100%" stopColor="#06B6D4" />
             </linearGradient>
           </defs>
 
@@ -199,23 +288,23 @@ export function AutomotiveBlueprintGraphic({ activeZone, onSelectZone }) {
           <path
             d="M78 175 C78 152, 92 135, 128 128 L195 114 L258 78 C275 68, 305 66, 355 68 L430 75 C462 79, 492 98, 514 125 L536 144 C548 154, 550 175, 540 186 L516 189 C512 162, 468 162, 464 189 L204 189 C200 162, 156 162, 152 189 L92 187 C81 186, 78 181, 78 175 Z"
             fill="url(#carBodyGrad)"
-            stroke="#FB7185"
+            stroke="#818CF8"
             strokeWidth="2.2"
           />
 
           {/* Cabin Windows */}
           <path
             d="M214 114 L264 82 C278 75, 305 74, 344 75 L344 116 L214 114 Z"
-            fill="#0B0D14"
+            fill="#060714"
             fillOpacity="0.8"
-            stroke="#FDBA74"
+            stroke="#67E8F9"
             strokeWidth="1.4"
           />
           <path
             d="M356 76 L418 82 C442 85, 462 98, 476 116 L356 116 L356 76 Z"
-            fill="#0B0D14"
+            fill="#060714"
             fillOpacity="0.8"
-            stroke="#FDBA74"
+            stroke="#67E8F9"
             strokeWidth="1.4"
           />
 
@@ -228,20 +317,26 @@ export function AutomotiveBlueprintGraphic({ activeZone, onSelectZone }) {
             rx="5"
             fill="url(#batteryGlow)"
             fillOpacity="0.35"
-            stroke="#10B981"
+            stroke="#34D399"
             strokeWidth="1.6"
           />
 
-          {/* Side Molding Strip */}
-          <path d="M214 168 L442 166" stroke="#FBBF24" strokeWidth="4" strokeLinecap="round" strokeOpacity="0.9" />
+          {/* Animated Side Molding Strip */}
+          <path
+            d="M214 168 L442 166"
+            stroke="#34D399"
+            strokeWidth="4"
+            strokeLinecap="round"
+            className="animate-tape-flow"
+          />
 
           {/* Wheels */}
-          <circle cx="178" cy="190" r="28" fill="#0F172A" stroke="#A1A1AA" strokeWidth="3.5" />
-          <circle cx="178" cy="190" r="14" fill="#18181B" stroke="#FB7185" strokeWidth="2" />
-          <circle cx="490" cy="190" r="28" fill="#0F172A" stroke="#A1A1AA" strokeWidth="3.5" />
-          <circle cx="490" cy="190" r="14" fill="#18181B" stroke="#FB7185" strokeWidth="2" />
+          <circle cx="178" cy="190" r="28" fill="#0F172A" stroke="#94A3B8" strokeWidth="3.5" />
+          <circle cx="178" cy="190" r="14" fill="#1E293B" stroke="#34D399" strokeWidth="2" />
+          <circle cx="490" cy="190" r="28" fill="#0F172A" stroke="#94A3B8" strokeWidth="3.5" />
+          <circle cx="490" cy="190" r="14" fill="#1E293B" stroke="#34D399" strokeWidth="2" />
 
-          {/* Interactive Hotspots */}
+          {/* Interactive Pulsing Hotspots */}
           {zones.map((z) => {
             const isActive = activeZone === z.id;
             return (
@@ -253,9 +348,16 @@ export function AutomotiveBlueprintGraphic({ activeZone, onSelectZone }) {
                 <circle
                   cx={z.cx}
                   cy={z.cy}
-                  r={isActive ? 20 : 15}
+                  r="16"
                   fill={z.color}
-                  fillOpacity={isActive ? 0.35 : 0.2}
+                  className="animate-pulse-halo"
+                />
+                <circle
+                  cx={z.cx}
+                  cy={z.cy}
+                  r={isActive ? 19 : 14}
+                  fill={z.color}
+                  fillOpacity={isActive ? 0.38 : 0.2}
                 />
                 <circle
                   cx={z.cx}
@@ -292,7 +394,7 @@ export function AutomotiveBlueprintGraphic({ activeZone, onSelectZone }) {
                 onClick={() => onSelectZone && onSelectZone(z.id)}
                 className={`flex items-center gap-2 rounded-xl border px-3 py-2 text-left text-xs transition ${
                   isActive
-                    ? 'border-amber-400 bg-white/15 text-white shadow-sm'
+                    ? 'border-emerald-400 bg-white/15 text-white shadow-sm'
                     : 'border-white/10 bg-white/5 text-slate-300 hover:border-white/30 hover:text-white'
                 }`}
               >
@@ -318,44 +420,44 @@ export function TapeLayerStackGraphic() {
     {
       title: 'Release Liner',
       spec: 'Siliconized PE / Glassine Film',
-      color: 'from-rose-500 to-red-600',
+      color: 'from-indigo-500 to-violet-600',
     },
     {
       title: 'High-Tack Skin Adhesive',
       spec: 'Modified Acrylic (LSE Plastic Ready)',
-      color: 'from-amber-400 to-orange-500',
+      color: 'from-cyan-500 to-teal-500',
     },
     {
       title: 'Viscoelastic Core / Carrier',
       spec: 'Closed-Cell Foam, PET, or Cu Foil',
-      color: 'from-violet-500 to-fuchsia-500',
+      color: 'from-emerald-500 to-green-500',
     },
     {
       title: 'Structural Anchor Layer',
       spec: '-40°C to 180°C Shear Stability',
-      color: 'from-emerald-500 to-teal-500',
+      color: 'from-amber-400 to-orange-500',
     },
   ];
 
   return (
-    <div className="rounded-3xl border border-rose-200/70 bg-gradient-to-br from-white via-rose-50/40 to-amber-50/50 p-6 shadow-sm">
+    <div className="rounded-3xl border border-indigo-200/70 bg-gradient-to-br from-white via-indigo-50/40 to-emerald-50/50 p-6 shadow-sm">
       <div className="flex items-center justify-between">
         <div>
-          <p className="text-xs font-bold uppercase tracking-widest text-rose-600">
+          <p className="text-xs font-bold uppercase tracking-widest text-indigo-600">
             Multi-Layer Tape Architecture
           </p>
           <h3 className="mt-1 font-display text-lg font-bold text-slate-950">
             Engineered Adhesive Anatomy
           </h3>
         </div>
-        <RollVisualGraphic remainingLength={75} originalLength={100} accentColor="#E11D48" size={68} />
+        <RollVisualGraphic remainingLength={75} originalLength={100} accentColor="#6366F1" size={68} />
       </div>
 
       <div className="mt-5 space-y-2.5">
         {layers.map((layer, idx) => (
           <div
             key={layer.title}
-            className="flex items-center gap-3 rounded-2xl border border-slate-200/80 bg-white p-3 shadow-xs"
+            className="flex items-center gap-3 rounded-2xl border border-slate-200/80 bg-white p-3 shadow-xs transition duration-200 hover:-translate-y-0.5 hover:border-indigo-300 hover:shadow-md"
           >
             <div
               className={`flex h-9 w-16 shrink-0 items-center justify-center rounded-xl bg-gradient-to-r ${layer.color} text-xs font-extrabold text-white shadow-xs`}
