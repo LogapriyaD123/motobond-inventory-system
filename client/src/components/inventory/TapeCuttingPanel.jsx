@@ -304,7 +304,7 @@ export default function TapeCuttingPanel({
             cutLength === '' ||
             isInvalidLength
           }
-          className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-blue-600 px-6 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-blue-700 disabled:opacity-50 sm:w-auto"
+          className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-rose-600 to-orange-500 px-6 py-3 text-sm font-semibold text-white shadow-sm transition hover:brightness-110 disabled:opacity-50 sm:w-auto"
         >
           <Scissors className="h-4 w-4" />
           {submitting ? 'Processing Cut...' : 'Confirm Cut & Update Roll'}
@@ -324,7 +324,7 @@ export default function TapeCuttingPanel({
             </p>
           ) : (
             <div className="mt-4 space-y-4 text-sm">
-              <div className="flex flex-col items-center rounded-2xl bg-gradient-to-br from-slate-50 to-blue-50/70 p-4">
+              <div className="flex flex-col items-center rounded-2xl bg-gradient-to-br from-stone-50 to-rose-50/70 p-4">
                 <RollVisualGraphic
                   remainingLength={
                     projectedRemaining !== null && projectedRemaining >= 0
@@ -333,7 +333,7 @@ export default function TapeCuttingPanel({
                   }
                   originalLength={selectedRoll.originalLength}
                   status={projectedRemaining === 0 ? 'depleted' : selectedRoll.status}
-                  accentColor="#2563EB"
+                  accentColor="#E11D48"
                   size={110}
                 />
                 <span className="mt-2 text-[11px] font-semibold text-slate-500">

@@ -95,9 +95,9 @@ export default function AdminPortalPage({ showToast }) {
 
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Admin Header */}
-        <div className="flex flex-col justify-between gap-4 rounded-3xl bg-gradient-to-r from-[#0B1220] via-[#1E1B4B] to-[#0F3D5E] p-6 text-white shadow-lg sm:flex-row sm:items-center">
+        <div className="flex flex-col justify-between gap-4 rounded-3xl bg-gradient-to-r from-[#0C0E14] via-[#2D112B] to-[#4C1D3D] p-6 text-white shadow-lg sm:flex-row sm:items-center">
           <div>
-            <div className="inline-flex items-center gap-2 rounded-full border border-sky-400/30 bg-sky-500/10 px-3 py-1 text-xs font-semibold text-sky-300">
+            <div className="inline-flex items-center gap-2 rounded-full border border-rose-400/35 bg-rose-500/15 px-3 py-1 text-xs font-semibold text-rose-200">
               <span className="h-2 w-2 rounded-full bg-emerald-400" />
               Admin Control Center • Direct Evaluation Access
             </div>
@@ -111,9 +111,9 @@ export default function AdminPortalPage({ showToast }) {
 
           <Link
             to="/employee"
-            className="inline-flex items-center gap-1.5 self-start rounded-xl border border-slate-700 bg-slate-900 px-4 py-2.5 text-xs font-semibold text-white transition hover:bg-slate-800 sm:self-auto"
+            className="inline-flex items-center gap-1.5 self-start rounded-xl border border-teal-400/35 bg-teal-500/15 px-4 py-2.5 text-xs font-semibold text-teal-100 transition hover:bg-teal-500/25 sm:self-auto"
           >
-            <Layers className="h-4 w-4 text-sky-400" />
+            <Layers className="h-4 w-4 text-teal-300" />
             Employee Portal
           </Link>
         </div>
@@ -129,7 +129,7 @@ export default function AdminPortalPage({ showToast }) {
                 onClick={() => setActiveTab(tab.id)}
                 className={`inline-flex items-center gap-2 rounded-xl px-3.5 py-2 text-xs font-semibold transition sm:text-sm ${
                   active
-                    ? 'bg-blue-600 text-white shadow-sm'
+                    ? 'bg-gradient-to-r from-rose-600 to-orange-500 text-white shadow-sm'
                     : 'border border-slate-200 bg-white text-slate-600 hover:bg-slate-50 hover:text-slate-950'
                 }`}
               >
@@ -138,7 +138,7 @@ export default function AdminPortalPage({ showToast }) {
                 {tab.id === 'alerts' && lowStockCount > 0 && (
                   <span
                     className={`rounded-full px-1.5 py-0.5 text-[10px] font-bold ${
-                      active ? 'bg-white text-blue-700' : 'bg-amber-100 text-amber-800'
+                      active ? 'bg-white text-rose-700' : 'bg-amber-100 text-amber-800'
                     }`}
                   >
                     {lowStockCount}
