@@ -410,18 +410,24 @@ export function AnimatedRadarPerformanceChart() {
             );
           })}
 
-          {/* Rotating Radar Scanner Beam */}
-          <line
-            x1={cx}
-            y1={cy}
-            x2={cx}
-            y2={cy - maxR}
-            stroke="#34D399"
-            strokeOpacity="0.45"
-            strokeWidth="2"
-            className="animate-spin-slow"
-            style={{ transformOrigin: `${cx}px ${cy}px` }}
-          />
+          {/* Rotating Radar Scanner Beam (anchored to full circle center) */}
+          <g className="animate-spin-slow">
+            <circle cx={cx} cy={cy} r={maxR} fill="none" stroke="none" />
+            <path
+              d={`M ${cx} ${cy} L ${cx} ${cy - maxR} A ${maxR} ${maxR} 0 0 1 ${cx + maxR * 0.5} ${cy - maxR * 0.866} Z`}
+              fill="#34D399"
+              fillOpacity="0.16"
+            />
+            <line
+              x1={cx}
+              y1={cy}
+              x2={cx}
+              y2={cy - maxR}
+              stroke="#34D399"
+              strokeOpacity="0.7"
+              strokeWidth="2"
+            />
+          </g>
 
           {/* Axis Spokes */}
           {axes.map((a, i) => {
@@ -482,7 +488,7 @@ export function AnimatedRadarPerformanceChart() {
           })}
         </svg>
 
-        <div className="w-full flex-1 space-y-2">
+        <div className="grid w-full flex-1 gap-2.5 sm:grid-cols-2">
           {axes.map((a, idx) => (
             <div
               key={a.label}
