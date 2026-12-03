@@ -22,8 +22,11 @@ import {
 import SeoHead from '../components/SeoHead';
 import { AnimatedCounter, InfiniteMarquee, Reveal } from '../components/Motion';
 import {
+  AnimatedQualityGaugeGraphic,
   AnimatedSlittingMachineGraphic,
+  AnimatedSupplyChainGraphic,
   AutomotiveBlueprintGraphic,
+  FloatingParticlesField,
   TapeLayerStackGraphic,
 } from '../components/Graphics';
 import { getCategoryTheme } from '../utils/categoryTheme';
@@ -228,6 +231,7 @@ export default function LandingPage({ showToast }) {
 
       {/* Deep Space Indigo & Neon Emerald Animated Hero */}
       <section className="relative overflow-hidden bg-[#060714] text-white">
+        <FloatingParticlesField />
         <div
           className="animate-aurora pointer-events-none absolute -inset-12"
           style={{
@@ -499,6 +503,10 @@ export default function LandingPage({ showToast }) {
               </Reveal>
             ))}
           </div>
+
+          <Reveal delay={120} className="mt-12">
+            <AnimatedSupplyChainGraphic />
+          </Reveal>
         </div>
       </section>
 
@@ -541,23 +549,25 @@ export default function LandingPage({ showToast }) {
             </div>
 
             <div className="grid gap-5 sm:grid-cols-2 lg:col-span-7">
-              {CAPABILITIES.map((cap) => {
+              {CAPABILITIES.map((cap, idx) => {
                 const Icon = cap.icon;
                 return (
-                  <div
-                    key={cap.title}
-                    className="rounded-3xl border border-slate-200 bg-gradient-to-br from-white to-slate-50 p-6 shadow-xs transition duration-300 hover:-translate-y-1 hover:border-indigo-300 hover:shadow-lg"
-                  >
-                    <div
-                      className={`flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br ${cap.iconBg} text-white shadow-md`}
-                    >
-                      <Icon className="h-6 w-6" />
+                  <Reveal key={cap.title} delay={idx * 65}>
+                    <div className="h-full rounded-3xl border border-slate-200 bg-gradient-to-br from-white to-slate-50 p-6 shadow-xs transition duration-300 hover:-translate-y-1 hover:border-indigo-300 hover:shadow-lg">
+                      <div
+                        className={`flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br ${cap.iconBg} text-white shadow-md`}
+                      >
+                        <Icon className="h-6 w-6" />
+                      </div>
+                      <h3 className="mt-5 font-display text-base font-bold text-slate-950">{cap.title}</h3>
+                      <p className="mt-2 text-sm leading-relaxed text-slate-600">{cap.desc}</p>
                     </div>
-                    <h3 className="mt-5 font-display text-base font-bold text-slate-950">{cap.title}</h3>
-                    <p className="mt-2 text-sm leading-relaxed text-slate-600">{cap.desc}</p>
-                  </div>
+                  </Reveal>
                 );
               })}
+              <Reveal delay={200} className="sm:col-span-2">
+                <AnimatedQualityGaugeGraphic />
+              </Reveal>
             </div>
           </div>
         </div>

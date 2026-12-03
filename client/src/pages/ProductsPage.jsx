@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { useSearchParams, Link } from 'react-router-dom';
 import { Search, Layers, ArrowRight, Filter } from 'lucide-react';
 import SeoHead from '../components/SeoHead';
+import { RollVisualGraphic } from '../components/Graphics';
 import { productsApi, extractErrorMessage } from '../services/api';
 import { formatCurrency, formatMetres } from '../utils/formatters';
 import { getCategoryTheme } from '../utils/categoryTheme';
@@ -144,24 +145,35 @@ export default function ProductsPage({ showToast }) {
                   <div className={`absolute inset-x-0 top-0 h-1 bg-gradient-to-r ${theme.topStrip}`} />
                   <div>
                     <div className="flex items-start justify-between gap-2">
-                      <span className="rounded-md bg-slate-100 px-2.5 py-1 font-mono text-xs font-semibold text-slate-700">
-                        {product.sku}
-                      </span>
-                      <span
-                        className={`rounded-full border px-2.5 py-0.5 text-[11px] font-semibold ${
-                          product.availableRollCount === 0
-                            ? 'border-rose-200 bg-rose-50 text-rose-700'
-                            : product.isLowStock
-                            ? 'border-amber-200 bg-amber-50 text-amber-800'
-                            : 'border-emerald-200 bg-emerald-50 text-emerald-700'
-                        }`}
-                      >
-                        {product.availableRollCount === 0
-                          ? 'Out of Stock'
-                          : product.isLowStock
-                          ? 'Low Stock'
-                          : 'In Stock'}
-                      </span>
+                      <div>
+                        <span className="rounded-md bg-slate-100 px-2.5 py-1 font-mono text-xs font-semibold text-slate-700">
+                          {product.sku}
+                        </span>
+                        <div className="mt-2">
+                          <span
+                            className={`inline-block rounded-full border px-2.5 py-0.5 text-[11px] font-semibold ${
+                              product.availableRollCount === 0
+                                ? 'border-rose-200 bg-rose-50 text-rose-700'
+                                : product.isLowStock
+                                ? 'border-amber-200 bg-amber-50 text-amber-800'
+                                : 'border-emerald-200 bg-emerald-50 text-emerald-700'
+                            }`}
+                          >
+                            {product.availableRollCount === 0
+                              ? 'Out of Stock'
+                              : product.isLowStock
+                              ? 'Low Stock'
+                              : 'In Stock'}
+                          </span>
+                        </div>
+                      </div>
+                      <RollVisualGraphic
+                        remainingLength={Math.min(product.totalAvailableLength, product.minStockLevel * 1.5 || 100)}
+                        originalLength={product.minStockLevel * 1.5 || 100}
+                        status={product.availableRollCount === 0 ? 'depleted' : 'available'}
+                        accentColor={theme.ringColor}
+                        size={56}
+                      />
                     </div>
                     <h2 className="mt-3 font-display text-base font-bold text-slate-950">{product.name}</h2>
                     <div className="mt-1.5 flex items-center gap-2">

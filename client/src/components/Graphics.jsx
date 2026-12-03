@@ -502,3 +502,205 @@ export function TapeLayerStackGraphic() {
     </div>
   );
 }
+
+export function FloatingParticlesField() {
+  const nodes = [
+    { cx: 120, cy: 80, r: 3, color: '#818CF8', delay: '0s' },
+    { cx: 340, cy: 140, r: 4, color: '#34D399', delay: '1.1s' },
+    { cx: 560, cy: 65, r: 2.5, color: '#38BDF8', delay: '0.6s' },
+    { cx: 780, cy: 190, r: 3.5, color: '#FBBF24', delay: '1.8s' },
+    { cx: 980, cy: 95, r: 3, color: '#A78BFA', delay: '0.4s' },
+    { cx: 220, cy: 310, r: 3, color: '#34D399', delay: '2.1s' },
+    { cx: 640, cy: 330, r: 4, color: '#818CF8', delay: '1.4s' },
+    { cx: 1080, cy: 280, r: 3, color: '#38BDF8', delay: '0.9s' },
+  ];
+
+  return (
+    <svg
+      viewBox="0 0 1200 400"
+      className="pointer-events-none absolute inset-0 h-full w-full opacity-45"
+      fill="none"
+      aria-hidden="true"
+    >
+      <path
+        d="M120 80 L340 140 L560 65 L780 190 L980 95"
+        stroke="#6366F1"
+        strokeOpacity="0.22"
+        strokeWidth="1.2"
+        className="animate-tape-flow"
+      />
+      <path
+        d="M220 310 L640 330 L1080 280"
+        stroke="#10B981"
+        strokeOpacity="0.2"
+        strokeWidth="1.2"
+        className="animate-tape-flow"
+      />
+      {nodes.map((n, i) => (
+        <g key={i} style={{ animationDelay: n.delay }} className="animate-float-slow">
+          <circle cx={n.cx} cy={n.cy} r={n.r * 3} fill={n.color} fillOpacity="0.16" />
+          <circle cx={n.cx} cy={n.cy} r={n.r} fill={n.color} />
+        </g>
+      ))}
+    </svg>
+  );
+}
+
+export function AnimatedSupplyChainGraphic() {
+  return (
+    <div className="relative overflow-hidden rounded-3xl border border-indigo-400/20 bg-gradient-to-r from-[#070919] via-[#101638] to-[#081F26] p-6 text-white shadow-xl sm:p-8">
+      <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-center">
+        <div>
+          <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-emerald-300">
+            End-to-End Supply Architecture
+          </span>
+          <h3 className="mt-1 font-display text-xl font-bold text-white">
+            From 12 Bulk Tape Converters to Tier 1 &amp; Tier 2 Assembly Lines
+          </h3>
+        </div>
+        <span className="inline-flex items-center gap-1.5 self-start rounded-full border border-emerald-400/30 bg-emerald-500/15 px-3 py-1 text-xs font-semibold text-emerald-300">
+          <span className="h-2 w-2 animate-ping rounded-full bg-emerald-400" />
+          Zero-Gap Traceability
+        </span>
+      </div>
+
+      <svg viewBox="0 0 860 175" className="mt-5 w-full" fill="none">
+        <defs>
+          <linearGradient id="flowLine1" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stopColor="#818CF8" />
+            <stop offset="100%" stopColor="#34D399" />
+          </linearGradient>
+          <linearGradient id="flowLine2" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stopColor="#34D399" />
+            <stop offset="100%" stopColor="#FBBF24" />
+          </linearGradient>
+        </defs>
+
+        {/* Animated Connection Curves */}
+        <path
+          d="M 210 85 C 270 85, 270 85, 330 85"
+          stroke="url(#flowLine1)"
+          strokeWidth="3.5"
+          className="animate-tape-flow"
+        />
+        <path
+          d="M 530 85 C 590 85, 590 85, 650 85"
+          stroke="url(#flowLine2)"
+          strokeWidth="3.5"
+          className="animate-tape-flow"
+        />
+
+        {/* Node 1: Bulk Vendors */}
+        <rect x="20" y="34" width="190" height="102" rx="18" fill="#13193A" stroke="#6366F1" strokeWidth="1.8" />
+        <circle cx="52" cy="64" r="14" fill="#6366F1" fillOpacity="0.25" stroke="#818CF8" strokeWidth="1.5" />
+        <text x="52" y="68" textAnchor="middle" fill="#E0E7FF" fontSize="10" fontWeight="800">
+          12
+        </text>
+        <text x="76" y="68" fill="#FFFFFF" fontSize="12" fontWeight="700">
+          Bulk Vendors
+        </text>
+        <text x="36" y="96" fill="#94A3B8" fontSize="10">
+          Jumbo rolls received &amp;
+        </text>
+        <text x="36" y="112" fill="#A5B4FC" fontSize="10" fontWeight="600">
+          assigned MB-R-xxxxx IDs
+        </text>
+
+        {/* Node 2: Motobond Hub (Center) */}
+        <rect x="330" y="24" width="200" height="122" rx="20" fill="#0B292F" stroke="#10B981" strokeWidth="2" />
+        <circle cx="430" cy="60" r="18" fill="#10B981" fillOpacity="0.2" stroke="#34D399" strokeWidth="2" className="animate-spin-slow" strokeDasharray="5 3" />
+        <text x="430" y="64" textAnchor="middle" fill="#6EE7B7" fontSize="9.5" fontWeight="800">
+          HUB
+        </text>
+        <text x="430" y="96" textAnchor="middle" fill="#FFFFFF" fontSize="12.5" fontWeight="700">
+          Motobond Slitting Hub
+        </text>
+        <text x="430" y="114" textAnchor="middle" fill="#94A3B8" fontSize="10">
+          Cut exact metres • Return
+        </text>
+        <text x="430" y="129" textAnchor="middle" fill="#34D399" fontSize="10" fontWeight="600">
+          remaining roll to shelf
+        </text>
+
+        {/* Node 3: Tier 1 & 2 OEMs */}
+        <rect x="650" y="34" width="190" height="102" rx="18" fill="#2A1D12" stroke="#F59E0B" strokeWidth="1.8" />
+        <circle cx="682" cy="64" r="14" fill="#F59E0B" fillOpacity="0.22" stroke="#FBBF24" strokeWidth="1.5" />
+        <text x="682" y="68" textAnchor="middle" fill="#FEF3C7" fontSize="9" fontWeight="800">
+          OEM
+        </text>
+        <text x="706" y="68" fill="#FFFFFF" fontSize="12" fontWeight="700">
+          Tier 1 &amp; 2 Lines
+        </text>
+        <text x="666" y="96" fill="#CBD5E1" fontSize="10">
+          JIT automotive branding,
+        </text>
+        <text x="666" y="112" fill="#FCD34D" fontSize="10" fontWeight="600">
+          trim &amp; EV battery packs
+        </text>
+      </svg>
+    </div>
+  );
+}
+
+export function AnimatedQualityGaugeGraphic() {
+  const gauges = [
+    { label: 'Roll Traceability', value: '100%', pct: 100, color: '#10B981' },
+    { label: 'Thermal Peak', value: '180°C', pct: 88, color: '#F59E0B' },
+    { label: 'SKU Readiness', value: '96.8%', pct: 97, color: '#6366F1' },
+  ];
+
+  return (
+    <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
+      <div className="flex items-center justify-between">
+        <div>
+          <p className="text-xs font-bold uppercase tracking-widest text-emerald-600">
+            Live QA Telemetry
+          </p>
+          <h3 className="mt-1 font-display text-lg font-bold text-slate-950">
+            Plant Performance &amp; Yield Gauges
+          </h3>
+        </div>
+        <span className="h-2.5 w-2.5 animate-ping rounded-full bg-emerald-500" />
+      </div>
+
+      <div className="mt-5 grid grid-cols-3 gap-4">
+        {gauges.map((g) => {
+          const r = 30;
+          const circ = 2 * Math.PI * r;
+          const offset = circ - (g.pct / 100) * circ;
+          return (
+            <div key={g.label} className="flex flex-col items-center rounded-2xl bg-slate-50 p-3 text-center">
+              <svg width="78" height="78" viewBox="0 0 80 80">
+                <circle cx="40" cy="40" r={r} fill="none" stroke="#E2E8F0" strokeWidth="6" />
+                <circle
+                  cx="40"
+                  cy="40"
+                  r={r}
+                  fill="none"
+                  stroke={g.color}
+                  strokeWidth="6"
+                  strokeLinecap="round"
+                  strokeDasharray={circ}
+                  strokeDashoffset={offset}
+                  transform="rotate(-90 40 40)"
+                />
+                <text
+                  x="40"
+                  y="44"
+                  textAnchor="middle"
+                  fill="#0F172A"
+                  fontSize="11"
+                  fontWeight="800"
+                  fontFamily="Inter, sans-serif"
+                >
+                  {g.value}
+                </text>
+              </svg>
+              <span className="mt-1.5 text-[11px] font-semibold text-slate-700">{g.label}</span>
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
