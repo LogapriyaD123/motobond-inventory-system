@@ -9,17 +9,17 @@ export default function Navbar() {
 
   const navLinkClass = ({ isActive }) =>
     `text-sm font-medium transition-colors ${
-      isActive ? 'text-indigo-600' : 'text-slate-600 hover:text-slate-950'
+      isActive ? 'text-blue-600' : 'text-slate-600 hover:text-slate-950'
     }`;
 
   return (
     <header className="sticky top-0 z-40 border-b border-slate-200/80 bg-white/90 backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
         <Link to="/" className="flex items-center gap-2.5 group">
-          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-600 via-violet-600 to-emerald-500 text-white shadow-md shadow-indigo-500/25 transition group-hover:scale-105">
+          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-blue-700 via-blue-600 to-sky-500 text-white shadow-md shadow-blue-600/25 transition group-hover:scale-105">
             <svg viewBox="0 0 32 32" className="h-5 w-5" fill="none">
               <circle cx="16" cy="16" r="9.5" stroke="currentColor" strokeWidth="3.2" />
-              <circle cx="16" cy="16" r="3.5" fill="#34D399" />
+              <circle cx="16" cy="16" r="3.5" fill="#7DD3FC" />
               <path d="M22 22H28" stroke="#FFFFFF" strokeWidth="2.8" strokeLinecap="round" />
             </svg>
           </div>
@@ -27,7 +27,7 @@ export default function Navbar() {
             <span className="font-display text-base font-bold tracking-tight text-slate-950">
               Motobond
             </span>
-            <span className="ml-1 font-display text-base font-medium text-indigo-600">
+            <span className="ml-1 font-display text-base font-medium text-blue-600">
               Industries
             </span>
           </div>
@@ -62,22 +62,22 @@ export default function Navbar() {
             to="/employee"
             className={`inline-flex items-center gap-1.5 rounded-lg border px-3.5 py-2 text-sm font-semibold transition ${
               location.pathname.startsWith('/employee')
-                ? 'border-emerald-600 bg-emerald-50 text-emerald-800'
-                : 'border-slate-200 bg-white text-slate-700 hover:border-emerald-300 hover:bg-emerald-50/50'
+                ? 'border-sky-600 bg-sky-50 text-sky-800'
+                : 'border-slate-200 bg-white text-slate-700 hover:border-sky-300 hover:bg-sky-50/50'
             }`}
           >
-            <Layers className="h-4 w-4 text-emerald-600" />
+            <Layers className="h-4 w-4 text-sky-600" />
             Employee Portal
           </Link>
           <Link
             to="/admin"
             className={`inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-sm font-semibold transition ${
               location.pathname.startsWith('/admin')
-                ? 'bg-gradient-to-r from-indigo-600 to-violet-600 text-white shadow-sm'
-                : 'bg-[#090C1D] text-white hover:bg-indigo-600'
+                ? 'bg-gradient-to-r from-blue-700 to-sky-600 text-white shadow-sm'
+                : 'bg-[#060E24] text-white hover:bg-blue-700'
             }`}
           >
-            <ShieldCheck className="h-4 w-4 text-emerald-400" />
+            <ShieldCheck className="h-4 w-4 text-sky-300" />
             Admin Portal
             <ArrowUpRight className="h-3.5 w-3.5 opacity-75" />
           </Link>

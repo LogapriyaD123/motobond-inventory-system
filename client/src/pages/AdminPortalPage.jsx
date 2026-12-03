@@ -95,25 +95,25 @@ export default function AdminPortalPage({ showToast }) {
 
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Admin Header */}
-        <div className="flex flex-col justify-between gap-4 rounded-3xl bg-gradient-to-r from-[#060714] via-[#1E1B4B] to-[#312E81] p-6 text-white shadow-lg sm:flex-row sm:items-center">
+        <div className="flex flex-col justify-between gap-4 rounded-3xl bg-gradient-to-r from-[#060E24] via-[#102A66] to-[#1D4ED8] p-6 text-white shadow-lg sm:flex-row sm:items-center">
           <div>
-            <div className="inline-flex items-center gap-2 rounded-full border border-indigo-400/35 bg-indigo-500/15 px-3 py-1 text-xs font-semibold text-indigo-200">
-              <span className="h-2 w-2 animate-ping rounded-full bg-emerald-400" />
+            <div className="inline-flex items-center gap-2 rounded-full border border-sky-400/35 bg-sky-500/15 px-3 py-1 text-xs font-semibold text-sky-200">
+              <span className="h-2 w-2 animate-ping rounded-full bg-sky-400" />
               Admin Control Center • Direct Evaluation Access
             </div>
             <h1 className="mt-2 font-display text-2xl font-bold tracking-tight sm:text-3xl">
               Motobond Admin &amp; Supply Portal
             </h1>
-            <p className="mt-1 text-sm text-slate-300">
+            <p className="mt-1 text-sm text-slate-200">
               Real-time valuation, 200+ product management, multi-vendor purchase tracking, and roll operations.
             </p>
           </div>
 
           <Link
             to="/employee"
-            className="inline-flex items-center gap-1.5 self-start rounded-xl border border-emerald-400/35 bg-emerald-500/15 px-4 py-2.5 text-xs font-semibold text-emerald-100 transition hover:bg-emerald-500/25 sm:self-auto"
+            className="inline-flex items-center gap-1.5 self-start rounded-xl border border-sky-300/35 bg-white/10 px-4 py-2.5 text-xs font-semibold text-white transition hover:bg-white/20 sm:self-auto"
           >
-            <Layers className="h-4 w-4 text-emerald-300" />
+            <Layers className="h-4 w-4 text-sky-300" />
             Employee Portal
           </Link>
         </div>
@@ -129,7 +129,7 @@ export default function AdminPortalPage({ showToast }) {
                 onClick={() => setActiveTab(tab.id)}
                 className={`inline-flex items-center gap-2 rounded-xl px-3.5 py-2 text-xs font-semibold transition sm:text-sm ${
                   active
-                    ? 'bg-gradient-to-r from-indigo-600 to-violet-600 text-white shadow-sm'
+                    ? 'bg-gradient-to-r from-blue-700 to-sky-600 text-white shadow-sm'
                     : 'border border-slate-200 bg-white text-slate-600 hover:bg-slate-50 hover:text-slate-950'
                 }`}
               >
@@ -138,7 +138,7 @@ export default function AdminPortalPage({ showToast }) {
                 {tab.id === 'alerts' && lowStockCount > 0 && (
                   <span
                     className={`rounded-full px-1.5 py-0.5 text-[10px] font-bold ${
-                      active ? 'bg-white text-indigo-700' : 'bg-amber-100 text-amber-800'
+                      active ? 'bg-white text-blue-700' : 'bg-amber-100 text-amber-800'
                     }`}
                   >
                     {lowStockCount}

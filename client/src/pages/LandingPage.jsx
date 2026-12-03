@@ -242,25 +242,25 @@ export default function LandingPage({ showToast }) {
         path="/"
       />
 
-      {/* Deep Space Indigo & Neon Emerald Animated Hero */}
-      <section className="relative overflow-hidden bg-[#060714] text-white">
+      {/* Classy Midnight Navy & Royal Sapphire Blue Hero */}
+      <section className="relative overflow-hidden bg-[#060E24] text-white">
         <FloatingParticlesField />
         <div
           className="animate-aurora pointer-events-none absolute -inset-12"
           style={{
             backgroundImage:
-              'radial-gradient(circle at 80% 18%, rgba(99, 102, 241, 0.38), transparent 42%), radial-gradient(circle at 18% 82%, rgba(16, 185, 129, 0.25), transparent 45%), radial-gradient(circle at 52% 95%, rgba(6, 182, 212, 0.2), transparent 45%)',
+              'radial-gradient(circle at 80% 18%, rgba(37, 99, 235, 0.42), transparent 44%), radial-gradient(circle at 18% 82%, rgba(14, 165, 233, 0.28), transparent 45%), radial-gradient(circle at 52% 95%, rgba(56, 189, 248, 0.18), transparent 45%)',
           }}
         />
-        <div className="relative mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:grid lg:grid-cols-12 lg:items-center lg:gap-12 lg:px-8 lg:py-24">
+        <div className="relative mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:grid lg:grid-cols-12 lg:items-center lg:gap-12 lg:px-8 lg:py-22">
           <div className="lg:col-span-6">
-            <div className="inline-flex items-center gap-2 rounded-full border border-emerald-400/35 bg-gradient-to-r from-indigo-500/20 via-emerald-500/15 to-cyan-500/20 px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-emerald-200 backdrop-blur-sm">
-              <span className="h-2 w-2 animate-ping rounded-full bg-emerald-400" />
+            <div className="inline-flex items-center gap-2 rounded-full border border-sky-400/35 bg-blue-500/15 px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-sky-200 backdrop-blur-sm">
+              <span className="h-2 w-2 animate-ping rounded-full bg-sky-400" />
               Tier 1 &amp; Tier 2 Automotive Supply Partner
             </div>
             <h1 className="mt-6 font-display text-4xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-6xl lg:leading-[1.08]">
               Precision Automotive Bonding.{' '}
-              <span className="animate-gradient-x bg-gradient-to-r from-emerald-300 via-cyan-300 to-indigo-400 bg-clip-text text-transparent">
+              <span className="animate-gradient-x bg-gradient-to-r from-sky-300 via-blue-300 to-cyan-200 bg-clip-text text-transparent">
                 Every Metre Tracked.
               </span>
             </h1>
@@ -273,61 +273,74 @@ export default function LandingPage({ showToast }) {
             <div className="mt-8 flex flex-wrap items-center gap-3.5">
               <Link
                 to="/products"
-                className="btn-sheen animate-gradient-x inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-indigo-600 via-violet-600 to-emerald-500 px-6 py-3.5 text-sm font-semibold text-white shadow-lg shadow-indigo-600/30 transition hover:scale-[1.02]"
+                className="btn-sheen animate-gradient-x inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-blue-600 via-blue-500 to-sky-500 px-6 py-3.5 text-sm font-semibold text-white shadow-lg shadow-blue-600/30 transition hover:scale-[1.02]"
               >
                 Explore 200+ Tape SKUs
                 <ArrowRight className="h-4 w-4" />
               </Link>
               <Link
                 to="/employee"
-                className="btn-sheen inline-flex items-center gap-2 rounded-xl border border-emerald-400/40 bg-emerald-500/15 px-5 py-3.5 text-sm font-semibold text-emerald-100 transition hover:border-emerald-300 hover:bg-emerald-500/25"
+                className="btn-sheen inline-flex items-center gap-2 rounded-xl border border-sky-400/40 bg-sky-500/15 px-5 py-3.5 text-sm font-semibold text-sky-100 transition hover:border-sky-300 hover:bg-sky-500/25"
               >
-                <Layers className="h-4 w-4 text-emerald-300" />
+                <Layers className="h-4 w-4 text-sky-300" />
                 Employee Portal
               </Link>
               <Link
                 to="/admin"
-                className="btn-sheen inline-flex items-center gap-2 rounded-xl border border-amber-400/40 bg-amber-500/10 px-5 py-3.5 text-sm font-semibold text-amber-200 transition hover:border-amber-300 hover:bg-amber-500/20"
+                className="btn-sheen inline-flex items-center gap-2 rounded-xl border border-white/25 bg-white/10 px-5 py-3.5 text-sm font-semibold text-white transition hover:border-white/40 hover:bg-white/15"
               >
-                <ShieldCheck className="h-4 w-4 text-amber-400" />
+                <ShieldCheck className="h-4 w-4 text-sky-300" />
                 Admin Portal
               </Link>
             </div>
 
             {/* Live Animated Counter KPI Strip */}
             <div className="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-4">
-              <div className="rounded-2xl border border-white/15 bg-white/5 p-3.5 ring-1 ring-inset ring-white/5 backdrop-blur-md transition hover:bg-white/10">
-                <p className="text-[11px] text-indigo-200">Active SKUs</p>
+              <div className="rounded-2xl border border-blue-400/20 bg-white/5 p-3.5 ring-1 ring-inset ring-white/5 backdrop-blur-md transition hover:bg-white/10">
+                <p className="text-[11px] text-blue-200">Active SKUs</p>
                 <p className="mt-0.5 font-display text-xl font-bold tabular-nums text-white">
                   <AnimatedCounter value={liveStats.totalProducts} suffix="+" />
                 </p>
               </div>
-              <div className="rounded-2xl border border-white/15 bg-white/5 p-3.5 ring-1 ring-inset ring-white/5 backdrop-blur-md transition hover:bg-white/10">
-                <p className="text-[11px] text-emerald-200">Rolls on Shelf</p>
-                <p className="mt-0.5 font-display text-xl font-bold tabular-nums text-emerald-300">
+              <div className="rounded-2xl border border-sky-400/20 bg-white/5 p-3.5 ring-1 ring-inset ring-white/5 backdrop-blur-md transition hover:bg-white/10">
+                <p className="text-[11px] text-sky-200">Rolls on Shelf</p>
+                <p className="mt-0.5 font-display text-xl font-bold tabular-nums text-sky-300">
                   <AnimatedCounter value={liveStats.totalAvailableRolls} />
                 </p>
               </div>
-              <div className="rounded-2xl border border-white/15 bg-white/5 p-3.5 ring-1 ring-inset ring-white/5 backdrop-blur-md transition hover:bg-white/10">
+              <div className="rounded-2xl border border-cyan-400/20 bg-white/5 p-3.5 ring-1 ring-inset ring-white/5 backdrop-blur-md transition hover:bg-white/10">
                 <p className="text-[11px] text-cyan-200">Usable Stock</p>
                 <p className="mt-0.5 font-display text-xl font-bold tabular-nums text-cyan-300">
                   <AnimatedCounter value={Math.round(liveStats.totalAvailableMetres)} suffix=" m" />
                 </p>
               </div>
-              <div className="rounded-2xl border border-white/15 bg-white/5 p-3.5 ring-1 ring-inset ring-white/5 backdrop-blur-md transition hover:bg-white/10">
-                <p className="text-[11px] text-amber-200">Vendors</p>
-                <p className="mt-0.5 font-display text-xl font-bold tabular-nums text-amber-300">
+              <div className="rounded-2xl border border-indigo-400/20 bg-white/5 p-3.5 ring-1 ring-inset ring-white/5 backdrop-blur-md transition hover:bg-white/10">
+                <p className="text-[11px] text-indigo-200">Vendors</p>
+                <p className="mt-0.5 font-display text-xl font-bold tabular-nums text-blue-200">
                   <AnimatedCounter value={liveStats.activeVendorsCount} />
                 </p>
               </div>
             </div>
           </div>
 
-          {/* Right-side Animated Floating Slitting & Roll Conversion Graphic */}
-          <div className="mt-12 lg:col-span-6 lg:mt-0">
-            <div className="animate-float-slow">
-              <AnimatedSlittingMachineGraphic />
+          {/* Right-side Classy Blue Hero Visual Stack: Studio Product Photography + Animated Slitting */}
+          <div className="mt-12 space-y-5 lg:col-span-6 lg:mt-0">
+            <div className="animate-float-slow overflow-hidden rounded-3xl border border-sky-400/25 bg-[#09122C] shadow-2xl">
+              <img
+                src="/images/hero-tapes.jpg"
+                alt="Motobond Industries precision automotive adhesive tape rolls in midnight sapphire studio lighting"
+                className="h-56 w-full object-cover sm:h-64"
+              />
+              <div className="flex items-center justify-between border-t border-white/10 px-5 py-3 text-xs">
+                <span className="font-semibold text-sky-200">
+                  Motobond Automotive Adhesive Series
+                </span>
+                <span className="rounded-full bg-blue-500/20 px-2.5 py-0.5 text-[11px] font-semibold text-sky-300">
+                  224+ SKUs Ready
+                </span>
+              </div>
             </div>
+            <AnimatedSlittingMachineGraphic />
           </div>
         </div>
       </section>
@@ -344,6 +357,59 @@ export default function LandingPage({ showToast }) {
           'Multi-Vendor Supply Resilience',
         ]}
       />
+
+      {/* Classy Blue Visual Showcase Gallery: Precision Slitting & EV Automotive Assembly */}
+      <section className="border-b border-slate-200 bg-white py-14">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="grid gap-6 md:grid-cols-2">
+            <Reveal>
+              <div className="group relative overflow-hidden rounded-3xl border border-blue-100 bg-[#060E24] shadow-lg">
+                <img
+                  src="/images/slitting-facility.jpg"
+                  alt="Motobond Industries automated precision tape slitting and rewinding facility"
+                  loading="lazy"
+                  className="h-64 w-full object-cover transition duration-500 group-hover:scale-105"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#060E24] via-[#060E24]/30 to-transparent" />
+                <div className="absolute inset-x-0 bottom-0 p-6 text-white">
+                  <span className="rounded-full bg-blue-600/85 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-sky-100">
+                    Precision Slitting Line
+                  </span>
+                  <h3 className="mt-2 font-display text-xl font-bold">
+                    Automated Jumbo-to-Custom Width Conversion
+                  </h3>
+                  <p className="mt-1 text-xs text-slate-200">
+                    Every slit roll is barcoded with a unique MB-R-xxxxx ID and tracked to the exact metre.
+                  </p>
+                </div>
+              </div>
+            </Reveal>
+
+            <Reveal delay={100}>
+              <div className="group relative overflow-hidden rounded-3xl border border-blue-100 bg-[#060E24] shadow-lg">
+                <img
+                  src="/images/ev-bonding.jpg"
+                  alt="Modern electric vehicle exterior trim and battery pack bonding zones"
+                  loading="lazy"
+                  className="h-64 w-full object-cover transition duration-500 group-hover:scale-105"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#060E24] via-[#060E24]/30 to-transparent" />
+                <div className="absolute inset-x-0 bottom-0 p-6 text-white">
+                  <span className="rounded-full bg-sky-600/85 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-white">
+                    OEM &amp; EV Assembly
+                  </span>
+                  <h3 className="mt-2 font-display text-xl font-bold">
+                    Exterior Trim, Badging &amp; EV Battery Sealing
+                  </h3>
+                  <p className="mt-1 text-xs text-slate-200">
+                    High-shear acrylic foam and dielectric thermal tapes engineered for Tier 1 &amp; Tier 2 lines.
+                  </p>
+                </div>
+              </div>
+            </Reveal>
+          </div>
+        </div>
+      </section>
 
       {/* Interactive Vehicle Bonding Map Graphic Section */}
       <section className="border-b border-slate-200 bg-gradient-to-b from-slate-50 to-white py-16">
@@ -547,14 +613,14 @@ export default function LandingPage({ showToast }) {
               <div className="flex flex-wrap gap-3">
                 <Link
                   to="/employee"
-                  className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 px-5 py-3 text-sm font-semibold text-white shadow-md shadow-emerald-500/20 transition hover:brightness-110"
+                  className="btn-sheen inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-blue-700 to-sky-600 px-5 py-3 text-sm font-semibold text-white shadow-md shadow-blue-500/20 transition hover:brightness-110"
                 >
                   Launch Employee Portal
                   <ArrowRight className="h-4 w-4" />
                 </Link>
                 <Link
                   to="/admin"
-                  className="inline-flex items-center gap-2 rounded-xl border border-indigo-200 bg-indigo-50 px-5 py-3 text-sm font-semibold text-indigo-700 transition hover:bg-indigo-100"
+                  className="inline-flex items-center gap-2 rounded-xl border border-blue-200 bg-blue-50 px-5 py-3 text-sm font-semibold text-blue-700 transition hover:bg-blue-100"
                 >
                   Launch Admin Portal
                 </Link>
@@ -788,7 +854,7 @@ export default function LandingPage({ showToast }) {
                   <button
                     type="submit"
                     disabled={submitting}
-                    className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-indigo-600 to-emerald-500 px-6 py-3 text-sm font-semibold text-white shadow-md shadow-indigo-500/20 transition hover:brightness-110 disabled:opacity-60"
+                    className="btn-sheen inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-blue-700 to-sky-600 px-6 py-3 text-sm font-semibold text-white shadow-md shadow-blue-500/20 transition hover:brightness-110 disabled:opacity-60"
                   >
                     <Send className="h-4 w-4" />
                     {submitting ? 'Submitting...' : 'Submit Enquiry'}

@@ -62,10 +62,10 @@ export default function EmployeePortalPage({ showToast }) {
 
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Portal Header */}
-        <div className="relative flex flex-col justify-between gap-4 overflow-hidden rounded-3xl bg-gradient-to-r from-[#060714] via-[#0F2A2E] to-[#064E3B] p-6 text-white shadow-lg sm:flex-row sm:items-center">
+        <div className="relative flex flex-col justify-between gap-4 overflow-hidden rounded-3xl bg-gradient-to-r from-[#060E24] via-[#0F275C] to-[#024873] p-6 text-white shadow-lg sm:flex-row sm:items-center">
           <div>
-            <div className="inline-flex items-center gap-2 rounded-full border border-emerald-400/35 bg-emerald-500/15 px-3 py-1 text-xs font-semibold text-emerald-200">
-              <span className="h-2 w-2 animate-ping rounded-full bg-emerald-400" />
+            <div className="inline-flex items-center gap-2 rounded-full border border-sky-400/35 bg-sky-500/15 px-3 py-1 text-xs font-semibold text-sky-200">
+              <span className="h-2 w-2 animate-ping rounded-full bg-sky-400" />
               Direct Shop-Floor Access • No Login Required
             </div>
             <h1 className="mt-2 font-display text-2xl font-bold tracking-tight text-white sm:text-3xl">
@@ -77,9 +77,9 @@ export default function EmployeePortalPage({ showToast }) {
           </div>
           <Link
             to="/admin"
-            className="inline-flex items-center gap-1.5 self-start rounded-xl border border-indigo-400/40 bg-indigo-500/15 px-4 py-2.5 text-xs font-semibold text-indigo-200 transition hover:bg-indigo-500/25 sm:self-auto"
+            className="inline-flex items-center gap-1.5 self-start rounded-xl border border-blue-400/40 bg-blue-500/20 px-4 py-2.5 text-xs font-semibold text-blue-100 transition hover:bg-blue-500/30 sm:self-auto"
           >
-            <ShieldCheck className="h-4 w-4 text-indigo-300" />
+            <ShieldCheck className="h-4 w-4 text-sky-300" />
             Switch to Admin Portal
           </Link>
         </div>
@@ -95,7 +95,7 @@ export default function EmployeePortalPage({ showToast }) {
                 onClick={() => setActiveTab(tab.id)}
                 className={`inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition ${
                   active
-                    ? 'bg-gradient-to-r from-emerald-600 to-teal-600 text-white shadow-sm'
+                    ? 'bg-gradient-to-r from-blue-700 to-sky-600 text-white shadow-sm'
                     : 'border border-slate-200 bg-white text-slate-600 hover:bg-slate-50 hover:text-slate-950'
                 }`}
               >

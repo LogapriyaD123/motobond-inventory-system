@@ -70,12 +70,12 @@ export function AnimatedCounter({ value, suffix = '', prefix = '', duration = 90
 export function InfiniteMarquee({ items }) {
   const doubled = [...items, ...items];
   return (
-    <div className="overflow-hidden border-y border-white/10 bg-[#0A0D20] py-3.5 text-xs font-semibold uppercase tracking-[0.2em] text-slate-300">
+    <div className="overflow-hidden border-y border-blue-400/15 bg-[#06102B] py-3.5 text-xs font-semibold uppercase tracking-[0.2em] text-blue-100">
       <div className="animate-marquee items-center gap-10">
         {doubled.map((item, idx) => (
           <div key={idx} className="flex shrink-0 items-center gap-10">
-            <span className="flex items-center gap-2.5 text-slate-200">
-              <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+            <span className="flex items-center gap-2.5 text-blue-100">
+              <span className="h-1.5 w-1.5 rounded-full bg-sky-400" />
               {item}
             </span>
           </div>

@@ -59,21 +59,21 @@ export default function ProductsPage({ showToast }) {
       />
 
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col justify-between gap-4 rounded-3xl bg-gradient-to-r from-[#060714] via-[#131942] to-[#082F36] p-6 text-white shadow-lg md:flex-row md:items-center">
+        <div className="flex flex-col justify-between gap-4 rounded-3xl bg-gradient-to-r from-[#060E24] via-[#102A66] to-[#0284C7] p-6 text-white shadow-lg md:flex-row md:items-center">
           <div>
-            <p className="text-xs font-bold uppercase tracking-widest text-emerald-300">
+            <p className="text-xs font-bold uppercase tracking-widest text-sky-300">
               Motobond Industries Catalog
             </p>
             <h1 className="mt-1 font-display text-3xl font-bold tracking-tight text-white">
               Automotive Adhesive Tape Portfolio ({data.pagination.total} SKUs)
             </h1>
-            <p className="mt-1.5 text-sm text-slate-300">
+            <p className="mt-1.5 text-sm text-slate-200">
               Live database catalog with width, thickness, thermal ratings, and available stock in metres.
             </p>
           </div>
           <Link
             to="/employee"
-            className="inline-flex items-center gap-2 self-start rounded-xl bg-gradient-to-r from-indigo-600 to-emerald-500 px-4 py-2.5 text-sm font-semibold text-white shadow-md transition hover:brightness-110 md:self-auto"
+            className="inline-flex items-center gap-2 self-start rounded-xl bg-white/15 px-4 py-2.5 text-sm font-semibold text-white ring-1 ring-white/25 backdrop-blur-sm transition hover:bg-white/25 md:self-auto"
           >
             <Layers className="h-4 w-4 text-white" />
             Manage / Cut Rolls in Employee Portal

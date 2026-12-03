@@ -3,12 +3,12 @@ import { Mail, Phone, MapPin } from 'lucide-react';
 
 export default function Footer() {
   return (
-    <footer className="border-t border-slate-200 bg-[#060714] text-slate-300">
+    <footer className="border-t border-slate-200 bg-[#060E24] text-slate-300">
       <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
         <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-4">
           <div className="space-y-4">
             <div className="flex items-center gap-2.5">
-              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-600 to-emerald-500 text-white">
+              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-blue-600 to-sky-500 text-white">
                 <svg viewBox="0 0 32 32" className="h-5 w-5" fill="none">
                   <circle cx="16" cy="16" r="9.5" stroke="currentColor" strokeWidth="3.2" />
                   <circle cx="16" cy="16" r="3.5" fill="#FFFFFF" />
