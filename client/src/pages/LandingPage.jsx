@@ -21,6 +21,7 @@ import {
 } from 'lucide-react';
 import SeoHead from '../components/SeoHead';
 import { AnimatedCounter, InfiniteMarquee, Reveal } from '../components/Motion';
+import { AnimatedDonutChart, AnimatedStockMovementChart } from '../components/Charts';
 import {
   AnimatedQualityGaugeGraphic,
   AnimatedSlittingMachineGraphic,
@@ -165,6 +166,10 @@ export default function LandingPage({ showToast }) {
     totalAvailableMetres: 32000,
     activeVendorsCount: 12,
   });
+  const [chartData, setChartData] = useState({
+    categoryBreakdown: [],
+    recentMovements: [],
+  });
 
   const [activeZone, setActiveZone] = useState('Acrylic Foam');
 
@@ -189,6 +194,10 @@ export default function LandingPage({ showToast }) {
             totalAvailableRolls: res.metrics.totalAvailableRolls,
             totalAvailableMetres: res.metrics.totalAvailableMetres,
             activeVendorsCount: res.metrics.activeVendorsCount,
+          });
+          setChartData({
+            categoryBreakdown: res.categoryBreakdown || [],
+            recentMovements: res.recentMovements || [],
           });
         }
       })
@@ -572,6 +581,42 @@ export default function LandingPage({ showToast }) {
           </div>
         </div>
       </section>
+
+      {/* Live Inventory Analytics & Charts Showcase */}
+      {chartData.categoryBreakdown.length > 0 && (
+        <section className="border-t border-slate-200 bg-slate-50/80 py-16">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <Reveal>
+              <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
+                <div>
+                  <p className="text-xs font-bold uppercase tracking-widest text-indigo-600">
+                    Real-Time Supply Intelligence
+                  </p>
+                  <h2 className="mt-1.5 font-display text-3xl font-bold tracking-tight text-slate-950">
+                    Live Inventory &amp; Consumption Analytics
+                  </h2>
+                </div>
+                <Link
+                  to="/admin"
+                  className="inline-flex items-center gap-1.5 text-sm font-semibold text-indigo-600 hover:text-indigo-700"
+                >
+                  Open Full Admin Dashboard
+                  <ArrowRight className="h-4 w-4" />
+                </Link>
+              </div>
+            </Reveal>
+
+            <div className="mt-8 grid gap-6 lg:grid-cols-2">
+              <Reveal delay={60}>
+                <AnimatedStockMovementChart movements={chartData.recentMovements} />
+              </Reveal>
+              <Reveal delay={120}>
+                <AnimatedDonutChart categoryBreakdown={chartData.categoryBreakdown} />
+              </Reveal>
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* Contact & Enquiry Section */}
       <section

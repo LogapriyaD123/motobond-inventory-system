@@ -11,6 +11,11 @@ import {
 import { formatCurrency, formatDateTime, formatMetres, TXN_TYPE_META } from '../../utils/formatters';
 import { getCategoryTheme } from '../../utils/categoryTheme';
 import { AnimatedCounter } from '../Motion';
+import {
+  AnimatedCategoryBarChart,
+  AnimatedDonutChart,
+  AnimatedStockMovementChart,
+} from '../Charts';
 
 export default function AdminDashboardPanel({
   dashboard,
@@ -224,6 +229,19 @@ export default function AdminDashboardPanel({
           </div>
         </div>
       </div>
+
+      {/* Interactive Charts Row */}
+      <div className="grid gap-6 lg:grid-cols-12">
+        <div className="lg:col-span-6">
+          <AnimatedStockMovementChart movements={recentMovements} />
+        </div>
+        <div className="lg:col-span-6">
+          <AnimatedDonutChart categoryBreakdown={categoryBreakdown} />
+        </div>
+      </div>
+
+      {/* Category Shelf Length Bar Chart */}
+      <AnimatedCategoryBarChart categoryBreakdown={categoryBreakdown} />
 
       {/* Recent Stock Movements */}
       <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
