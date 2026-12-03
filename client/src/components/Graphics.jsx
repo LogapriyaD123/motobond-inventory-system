@@ -8,21 +8,23 @@
 
 export function AnimatedSlittingMachineGraphic() {
   return (
-    <div className="relative overflow-hidden rounded-3xl border border-indigo-400/25 bg-[#090C1D]/90 p-5 shadow-2xl backdrop-blur-xl">
-      <div className="flex items-center justify-between border-b border-white/10 pb-3">
+    <div className="relative overflow-hidden rounded-3xl border border-white/15 bg-[#090C1D]/90 p-6 shadow-2xl ring-1 ring-inset ring-white/10 backdrop-blur-2xl">
+      <div className="flex items-center justify-between border-b border-white/10 pb-3.5">
         <div>
-          <p className="text-[11px] font-bold uppercase tracking-widest text-emerald-400">
+          <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-emerald-400">
             Live Slitting &amp; Winding Line
           </p>
-          <p className="text-xs font-semibold text-white">Precision Roll Conversion Simulation</p>
+          <p className="mt-0.5 text-xs font-semibold text-white">
+            Precision Roll Conversion • Tolerances ±0.2 mm
+          </p>
         </div>
-        <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/20 px-2.5 py-1 text-[11px] font-semibold text-emerald-300">
+        <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/30 bg-emerald-500/15 px-3 py-1 text-[11px] font-semibold text-emerald-300">
           <span className="h-2 w-2 animate-ping rounded-full bg-emerald-400" />
-          Active
+          Telemetry Active
         </span>
       </div>
 
-      <svg viewBox="0 0 420 190" className="mt-3 w-full" fill="none">
+      <svg viewBox="0 0 420 205" className="mt-3 w-full" fill="none">
         <defs>
           <linearGradient id="jumboGrad" x1="0" y1="0" x2="1" y2="1">
             <stop offset="0%" stopColor="#6366F1" />
@@ -35,55 +37,81 @@ export function AnimatedSlittingMachineGraphic() {
           </linearGradient>
         </defs>
 
-        {/* Machine Base Frame */}
-        <rect x="20" y="150" width="380" height="16" rx="8" fill="#1E293B" stroke="#334155" />
+        {/* Subtle Architectural Grid */}
+        <rect x="20" y="156" width="380" height="16" rx="8" fill="#1E293B" stroke="#334155" />
+
+        {/* Outer Counter-Rotating Precision Caliper Ring (Left) */}
+        <circle
+          cx="88"
+          cy="90"
+          r="60"
+          stroke="#6366F1"
+          strokeOpacity="0.28"
+          strokeWidth="1.2"
+          strokeDasharray="4 6"
+          className="animate-spin-reverse"
+        />
 
         {/* Master Jumbo Roll (Left, Spinning) */}
         <g className="animate-spin-slow">
-          <circle cx="88" cy="88" r="48" fill="#6366F1" fillOpacity="0.18" stroke="url(#jumboGrad)" strokeWidth="10" />
-          <circle cx="88" cy="88" r="32" stroke="#818CF8" strokeOpacity="0.4" strokeWidth="1.5" strokeDasharray="6 4" />
-          <circle cx="88" cy="88" r="18" fill="#0F172A" stroke="#E2E8F0" strokeWidth="2.5" />
-          <line x1="88" y1="70" x2="88" y2="106" stroke="#34D399" strokeWidth="2" />
-          <line x1="70" y1="88" x2="106" y2="88" stroke="#34D399" strokeWidth="2" />
+          <circle cx="88" cy="90" r="48" fill="#6366F1" fillOpacity="0.18" stroke="url(#jumboGrad)" strokeWidth="10" />
+          <circle cx="88" cy="90" r="32" stroke="#818CF8" strokeOpacity="0.45" strokeWidth="1.5" strokeDasharray="6 4" />
+          <circle cx="88" cy="90" r="18" fill="#0F172A" stroke="#E2E8F0" strokeWidth="2.5" />
+          <line x1="88" y1="72" x2="88" y2="108" stroke="#34D399" strokeWidth="2" />
+          <line x1="70" y1="90" x2="106" y2="90" stroke="#34D399" strokeWidth="2" />
         </g>
 
         {/* Guide Rollers */}
         <circle cx="176" cy="54" r="10" fill="#1E293B" stroke="#38BDF8" strokeWidth="2" />
-        <circle cx="242" cy="116" r="10" fill="#1E293B" stroke="#38BDF8" strokeWidth="2" />
+        <circle cx="242" cy="118" r="10" fill="#1E293B" stroke="#38BDF8" strokeWidth="2" />
 
         {/* Animated Flowing Tape Web */}
         <path
-          d="M 118 48 L 176 44 L 242 126 L 328 74"
+          d="M 118 50 L 176 44 L 242 128 L 328 76"
           stroke="url(#webGrad)"
           strokeWidth="5"
           strokeLinecap="round"
           className="animate-tape-flow"
         />
 
-        {/* Laser Precision Slitter Blade */}
-        <line x1="210" y1="24" x2="210" y2="146" stroke="#FBBF24" strokeWidth="1.5" strokeDasharray="3 3" />
-        <rect x="198" y="20" width="24" height="14" rx="4" fill="#F59E0B" />
-        <text x="210" y="30" textAnchor="middle" fill="#0F172A" fontSize="7" fontWeight="800">
+        {/* Laser Precision Slitter Blade with Pulsing Node */}
+        <line x1="210" y1="26" x2="210" y2="152" stroke="#FBBF24" strokeWidth="1.5" strokeDasharray="3 3" />
+        <circle cx="210" cy="86" r="10" fill="#FBBF24" className="animate-pulse-halo" />
+        <circle cx="210" cy="86" r="4.5" fill="#FBBF24" stroke="#FFFFFF" strokeWidth="1.5" />
+        <rect x="195" y="16" width="30" height="15" rx="5" fill="#F59E0B" />
+        <text x="210" y="26.5" textAnchor="middle" fill="#0F172A" fontSize="7" fontWeight="800">
           CUT
         </text>
 
+        {/* Outer Counter-Rotating Precision Caliper Ring (Right) */}
+        <circle
+          cx="332"
+          cy="98"
+          r="46"
+          stroke="#10B981"
+          strokeOpacity="0.32"
+          strokeWidth="1.2"
+          strokeDasharray="3 5"
+          className="animate-spin-reverse"
+        />
+
         {/* Finished Winding Roll (Right, Spinning) */}
         <g className="animate-spin-slow">
-          <circle cx="332" cy="96" r="36" fill="#10B981" fillOpacity="0.18" stroke="#10B981" strokeWidth="8" />
-          <circle cx="332" cy="96" r="15" fill="#0F172A" stroke="#FBBF24" strokeWidth="2.5" />
-          <line x1="332" y1="81" x2="332" y2="111" stroke="#FBBF24" strokeWidth="2" />
-          <line x1="317" y1="96" x2="347" y2="96" stroke="#FBBF24" strokeWidth="2" />
+          <circle cx="332" cy="98" r="36" fill="#10B981" fillOpacity="0.18" stroke="#10B981" strokeWidth="8" />
+          <circle cx="332" cy="98" r="15" fill="#0F172A" stroke="#FBBF24" strokeWidth="2.5" />
+          <line x1="332" y1="83" x2="332" y2="113" stroke="#FBBF24" strokeWidth="2" />
+          <line x1="317" y1="98" x2="347" y2="98" stroke="#FBBF24" strokeWidth="2" />
         </g>
 
         {/* Labels */}
-        <text x="88" y="178" textAnchor="middle" fill="#94A3B8" fontSize="9" fontWeight="600">
-          JUMBO ROLL
+        <text x="88" y="186" textAnchor="middle" fill="#94A3B8" fontSize="9" fontWeight="600">
+          JUMBO ROLL (100 m)
         </text>
-        <text x="210" y="178" textAnchor="middle" fill="#FBBF24" fontSize="9" fontWeight="700">
-          EXACT-METRE SLIT
+        <text x="210" y="186" textAnchor="middle" fill="#FBBF24" fontSize="9" fontWeight="700">
+          −35 m CUT
         </text>
-        <text x="332" y="178" textAnchor="middle" fill="#34D399" fontSize="9" fontWeight="600">
-          SHELF ROLL
+        <text x="332" y="186" textAnchor="middle" fill="#34D399" fontSize="9" fontWeight="600">
+          SHELF (65 m)
         </text>
       </svg>
     </div>

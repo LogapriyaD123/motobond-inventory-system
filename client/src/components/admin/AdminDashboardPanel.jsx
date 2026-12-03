@@ -10,6 +10,7 @@ import {
 } from 'lucide-react';
 import { formatCurrency, formatDateTime, formatMetres, TXN_TYPE_META } from '../../utils/formatters';
 import { getCategoryTheme } from '../../utils/categoryTheme';
+import { AnimatedCounter } from '../Motion';
 
 export default function AdminDashboardPanel({
   dashboard,
@@ -32,7 +33,7 @@ export default function AdminDashboardPanel({
   const cards = [
     {
       label: 'Active Tape Products',
-      value: metrics.totalProducts.toLocaleString('en-IN'),
+      display: <AnimatedCounter value={metrics.totalProducts} />,
       sub: `${metrics.totalCatalogProducts} total SKUs in catalog`,
       icon: Package,
       accent: 'bg-gradient-to-br from-indigo-500 to-violet-600 text-white shadow-indigo-500/20',
@@ -40,7 +41,7 @@ export default function AdminDashboardPanel({
     },
     {
       label: 'Total Available Rolls',
-      value: metrics.totalAvailableRolls.toLocaleString('en-IN'),
+      display: <AnimatedCounter value={metrics.totalAvailableRolls} />,
       sub: `${metrics.damagedRollsCount} damaged roll(s) excluded`,
       icon: Layers,
       accent: 'bg-gradient-to-br from-cyan-500 to-teal-600 text-white shadow-cyan-500/20',
@@ -48,7 +49,7 @@ export default function AdminDashboardPanel({
     },
     {
       label: 'Total Inventory Length',
-      value: formatMetres(metrics.totalAvailableMetres),
+      display: <AnimatedCounter value={Math.round(metrics.totalAvailableMetres)} suffix=" m" />,
       sub: 'Across full & partially cut rolls',
       icon: Ruler,
       accent: 'bg-gradient-to-br from-emerald-500 to-green-600 text-white shadow-emerald-500/20',
@@ -56,7 +57,7 @@ export default function AdminDashboardPanel({
     },
     {
       label: 'Total Inventory Value',
-      value: formatCurrency(metrics.totalInventoryValue),
+      display: <AnimatedCounter value={Math.round(metrics.totalInventoryValue)} prefix="₹" />,
       sub: `${metrics.activeVendorsCount} active bulk vendors`,
       icon: IndianRupee,
       accent: 'bg-gradient-to-br from-amber-400 to-orange-500 text-white shadow-amber-500/20',
@@ -75,7 +76,7 @@ export default function AdminDashboardPanel({
           return (
             <div
               key={card.label}
-              className={`rounded-2xl border bg-white p-5 shadow-sm transition hover:shadow-md ${card.border}`}
+              className={`rounded-2xl border bg-white p-5 shadow-sm transition duration-300 hover:-translate-y-0.5 hover:shadow-md ${card.border}`}
             >
               <div className="flex items-center justify-between">
                 <span className="text-xs font-semibold uppercase tracking-wide text-slate-500">
@@ -86,7 +87,7 @@ export default function AdminDashboardPanel({
                 </div>
               </div>
               <p className="mt-3 font-display text-2xl font-bold tabular-nums text-slate-950">
-                {card.value}
+                {card.display}
               </p>
               <p className="mt-1 text-xs text-slate-500">{card.sub}</p>
             </div>

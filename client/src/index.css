@@ -22,7 +22,7 @@
     transform: translateY(0px);
   }
   50% {
-    transform: translateY(-8px);
+    transform: translateY(-9px);
   }
 }
 
@@ -32,6 +32,15 @@
   }
   to {
     transform: rotate(360deg);
+  }
+}
+
+@keyframes spinReverse {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
   }
 }
 
@@ -47,14 +56,14 @@
 @keyframes pulseHalo {
   0% {
     transform: scale(0.92);
-    opacity: 0.75;
+    opacity: 0.78;
   }
   70% {
-    transform: scale(1.45);
+    transform: scale(1.55);
     opacity: 0;
   }
   100% {
-    transform: scale(1.45);
+    transform: scale(1.55);
     opacity: 0;
   }
 }
@@ -68,19 +77,55 @@
   }
 }
 
+@keyframes auroraDrift {
+  0%, 100% {
+    transform: translate(0px, 0px) scale(1);
+  }
+  33% {
+    transform: translate(18px, -14px) scale(1.04);
+  }
+  66% {
+    transform: translate(-14px, 10px) scale(0.97);
+  }
+}
+
+@keyframes marqueeScroll {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes sheenSweep {
+  0% {
+    transform: translateX(-120%) skewX(-20deg);
+  }
+  100% {
+    transform: translateX(220%) skewX(-20deg);
+  }
+}
+
 .animate-float-slow {
-  animation: floatSlow 5.5s ease-in-out infinite;
+  animation: floatSlow 6s ease-in-out infinite;
 }
 
 .animate-spin-slow {
   transform-box: fill-box;
   transform-origin: center;
-  animation: spinSlow 14s linear infinite;
+  animation: spinSlow 16s linear infinite;
+}
+
+.animate-spin-reverse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: spinReverse 22s linear infinite;
 }
 
 .animate-tape-flow {
   stroke-dasharray: 8 4;
-  animation: tapeFlow 1.4s linear infinite;
+  animation: tapeFlow 1.3s linear infinite;
 }
 
 .animate-pulse-halo {
@@ -91,5 +136,38 @@
 
 .animate-gradient-x {
   background-size: 200% 200%;
-  animation: gradientShift 6s ease infinite;
+  animation: gradientShift 7s ease infinite;
+}
+
+.animate-aurora {
+  animation: auroraDrift 14s ease-in-out infinite;
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 28s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+.btn-sheen {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-sheen::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.28), transparent);
+  transform: translateX(-120%) skewX(-20deg);
+  transition: none;
+}
+
+.btn-sheen:hover::after {
+  animation: sheenSweep 0.75s ease forwards;
 }

@@ -20,6 +20,7 @@ import {
   MapPin,
 } from 'lucide-react';
 import SeoHead from '../components/SeoHead';
+import { AnimatedCounter, InfiniteMarquee, Reveal } from '../components/Motion';
 import {
   AnimatedSlittingMachineGraphic,
   AutomotiveBlueprintGraphic,
@@ -228,10 +229,10 @@ export default function LandingPage({ showToast }) {
       {/* Deep Space Indigo & Neon Emerald Animated Hero */}
       <section className="relative overflow-hidden bg-[#060714] text-white">
         <div
-          className="pointer-events-none absolute inset-0"
+          className="animate-aurora pointer-events-none absolute -inset-12"
           style={{
             backgroundImage:
-              'radial-gradient(circle at 80% 18%, rgba(99, 102, 241, 0.36), transparent 42%), radial-gradient(circle at 18% 82%, rgba(16, 185, 129, 0.24), transparent 45%), radial-gradient(circle at 52% 95%, rgba(6, 182, 212, 0.18), transparent 45%)',
+              'radial-gradient(circle at 80% 18%, rgba(99, 102, 241, 0.38), transparent 42%), radial-gradient(circle at 18% 82%, rgba(16, 185, 129, 0.25), transparent 45%), radial-gradient(circle at 52% 95%, rgba(6, 182, 212, 0.2), transparent 45%)',
           }}
         />
         <div className="relative mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:grid lg:grid-cols-12 lg:items-center lg:gap-12 lg:px-8 lg:py-24">
@@ -255,51 +256,51 @@ export default function LandingPage({ showToast }) {
             <div className="mt-8 flex flex-wrap items-center gap-3.5">
               <Link
                 to="/products"
-                className="animate-gradient-x inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-indigo-600 via-violet-600 to-emerald-500 px-6 py-3.5 text-sm font-semibold text-white shadow-lg shadow-indigo-600/30 transition hover:scale-[1.02]"
+                className="btn-sheen animate-gradient-x inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-indigo-600 via-violet-600 to-emerald-500 px-6 py-3.5 text-sm font-semibold text-white shadow-lg shadow-indigo-600/30 transition hover:scale-[1.02]"
               >
                 Explore 200+ Tape SKUs
                 <ArrowRight className="h-4 w-4" />
               </Link>
               <Link
                 to="/employee"
-                className="inline-flex items-center gap-2 rounded-xl border border-emerald-400/40 bg-emerald-500/15 px-5 py-3.5 text-sm font-semibold text-emerald-100 transition hover:border-emerald-300 hover:bg-emerald-500/25"
+                className="btn-sheen inline-flex items-center gap-2 rounded-xl border border-emerald-400/40 bg-emerald-500/15 px-5 py-3.5 text-sm font-semibold text-emerald-100 transition hover:border-emerald-300 hover:bg-emerald-500/25"
               >
                 <Layers className="h-4 w-4 text-emerald-300" />
                 Employee Portal
               </Link>
               <Link
                 to="/admin"
-                className="inline-flex items-center gap-2 rounded-xl border border-amber-400/40 bg-amber-500/10 px-5 py-3.5 text-sm font-semibold text-amber-200 transition hover:border-amber-300 hover:bg-amber-500/20"
+                className="btn-sheen inline-flex items-center gap-2 rounded-xl border border-amber-400/40 bg-amber-500/10 px-5 py-3.5 text-sm font-semibold text-amber-200 transition hover:border-amber-300 hover:bg-amber-500/20"
               >
                 <ShieldCheck className="h-4 w-4 text-amber-400" />
                 Admin Portal
               </Link>
             </div>
 
-            {/* Live KPI Strip */}
+            {/* Live Animated Counter KPI Strip */}
             <div className="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-4">
-              <div className="rounded-2xl border border-white/10 bg-white/5 p-3.5 backdrop-blur-sm">
+              <div className="rounded-2xl border border-white/15 bg-white/5 p-3.5 ring-1 ring-inset ring-white/5 backdrop-blur-md transition hover:bg-white/10">
                 <p className="text-[11px] text-indigo-200">Active SKUs</p>
                 <p className="mt-0.5 font-display text-xl font-bold tabular-nums text-white">
-                  {liveStats.totalProducts}+
+                  <AnimatedCounter value={liveStats.totalProducts} suffix="+" />
                 </p>
               </div>
-              <div className="rounded-2xl border border-white/10 bg-white/5 p-3.5 backdrop-blur-sm">
+              <div className="rounded-2xl border border-white/15 bg-white/5 p-3.5 ring-1 ring-inset ring-white/5 backdrop-blur-md transition hover:bg-white/10">
                 <p className="text-[11px] text-emerald-200">Rolls on Shelf</p>
                 <p className="mt-0.5 font-display text-xl font-bold tabular-nums text-emerald-300">
-                  {liveStats.totalAvailableRolls.toLocaleString('en-IN')}
+                  <AnimatedCounter value={liveStats.totalAvailableRolls} />
                 </p>
               </div>
-              <div className="rounded-2xl border border-white/10 bg-white/5 p-3.5 backdrop-blur-sm">
+              <div className="rounded-2xl border border-white/15 bg-white/5 p-3.5 ring-1 ring-inset ring-white/5 backdrop-blur-md transition hover:bg-white/10">
                 <p className="text-[11px] text-cyan-200">Usable Stock</p>
                 <p className="mt-0.5 font-display text-xl font-bold tabular-nums text-cyan-300">
-                  {formatMetres(liveStats.totalAvailableMetres)}
+                  <AnimatedCounter value={Math.round(liveStats.totalAvailableMetres)} suffix=" m" />
                 </p>
               </div>
-              <div className="rounded-2xl border border-white/10 bg-white/5 p-3.5 backdrop-blur-sm">
+              <div className="rounded-2xl border border-white/15 bg-white/5 p-3.5 ring-1 ring-inset ring-white/5 backdrop-blur-md transition hover:bg-white/10">
                 <p className="text-[11px] text-amber-200">Vendors</p>
                 <p className="mt-0.5 font-display text-xl font-bold tabular-nums text-amber-300">
-                  {liveStats.activeVendorsCount}
+                  <AnimatedCounter value={liveStats.activeVendorsCount} />
                 </p>
               </div>
             </div>
@@ -313,6 +314,19 @@ export default function LandingPage({ showToast }) {
           </div>
         </div>
       </section>
+
+      {/* Classy Infinite Automotive Standards Marquee */}
+      <InfiniteMarquee
+        items={[
+          'IATF 16949 Aligned Quality',
+          '224+ Automotive Tape SKUs',
+          'Exact-Metre Roll Traceability',
+          'Tier 1 & Tier 2 OEM Supply',
+          '180°C Paint Bake Masking',
+          'EV Battery EMI & Thermal Shielding',
+          'Multi-Vendor Supply Resilience',
+        ]}
+      />
 
       {/* Interactive Vehicle Bonding Map Graphic Section */}
       <section className="border-b border-slate-200 bg-gradient-to-b from-slate-50 to-white py-16">
@@ -404,40 +418,41 @@ export default function LandingPage({ showToast }) {
           </div>
 
           <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {TAPE_CATEGORIES.map((cat) => {
+            {TAPE_CATEGORIES.map((cat, idx) => {
               const Icon = cat.icon;
               const theme = getCategoryTheme(cat.name);
               return (
-                <Link
-                  key={cat.name}
-                  to={`/products?category=${encodeURIComponent(cat.name)}`}
-                  className={`group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-slate-200 bg-white p-6 transition duration-300 hover:-translate-y-1.5 hover:shadow-xl ${theme.borderHover}`}
-                >
-                  <div
-                    className={`absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r ${theme.topStrip}`}
-                  />
-                  <div>
-                    <div className="flex items-center justify-between">
-                      <div
-                        className={`flex h-12 w-12 items-center justify-center rounded-2xl shadow-md transition duration-300 group-hover:scale-110 group-hover:rotate-3 ${theme.iconBg}`}
-                      >
-                        <Icon className="h-6 w-6" />
+                <Reveal key={cat.name} delay={idx * 60}>
+                  <Link
+                    to={`/products?category=${encodeURIComponent(cat.name)}`}
+                    className={`group relative flex h-full flex-col justify-between overflow-hidden rounded-2xl border border-slate-200 bg-white p-6 transition duration-300 hover:-translate-y-1.5 hover:shadow-xl ${theme.borderHover}`}
+                  >
+                    <div
+                      className={`absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r ${theme.topStrip}`}
+                    />
+                    <div>
+                      <div className="flex items-center justify-between">
+                        <div
+                          className={`flex h-12 w-12 items-center justify-center rounded-2xl shadow-md transition duration-300 group-hover:scale-110 group-hover:rotate-3 ${theme.iconBg}`}
+                        >
+                          <Icon className="h-6 w-6" />
+                        </div>
+                        <span
+                          className={`rounded-full border px-2.5 py-1 text-[11px] font-semibold ${theme.badge}`}
+                        >
+                          {cat.temp}
+                        </span>
                       </div>
-                      <span
-                        className={`rounded-full border px-2.5 py-1 text-[11px] font-semibold ${theme.badge}`}
-                      >
-                        {cat.temp}
-                      </span>
+                      <h3 className="mt-5 font-display text-lg font-bold text-slate-950">{cat.name}</h3>
+                      <p className="mt-1 text-xs font-semibold text-slate-500">{cat.tag}</p>
+                      <p className="mt-2.5 text-sm leading-relaxed text-slate-600">{cat.desc}</p>
                     </div>
-                    <h3 className="mt-5 font-display text-lg font-bold text-slate-950">{cat.name}</h3>
-                    <p className="mt-1 text-xs font-semibold text-slate-500">{cat.tag}</p>
-                    <p className="mt-2.5 text-sm leading-relaxed text-slate-600">{cat.desc}</p>
-                  </div>
-                  <div className="mt-5 flex items-center justify-between border-t border-slate-100 pt-4 text-xs font-medium text-slate-500">
-                    <span>{cat.spec}</span>
-                    <ArrowRight className="h-4 w-4 text-slate-400 transition group-hover:translate-x-1 group-hover:text-indigo-600" />
-                  </div>
-                </Link>
+                    <div className="mt-5 flex items-center justify-between border-t border-slate-100 pt-4 text-xs font-medium text-slate-500">
+                      <span>{cat.spec}</span>
+                      <ArrowRight className="h-4 w-4 text-slate-400 transition group-hover:translate-x-1 group-hover:text-indigo-600" />
+                    </div>
+                  </Link>
+                </Reveal>
               );
             })}
           </div>
@@ -463,24 +478,25 @@ export default function LandingPage({ showToast }) {
           </div>
 
           <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
-            {INDUSTRIES.map((item) => (
-              <div
-                key={item.title}
-                className={`flex flex-col justify-between rounded-2xl border p-6 shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-md ${item.tint}`}
-              >
-                <div>
-                  <div
-                    className={`inline-flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br ${item.gradient} text-white shadow-sm`}
-                  >
-                    <CheckCircle2 className="h-5 w-5" />
+            {INDUSTRIES.map((item, idx) => (
+              <Reveal key={item.title} delay={idx * 75}>
+                <div
+                  className={`flex h-full flex-col justify-between rounded-2xl border p-6 shadow-sm transition duration-300 hover:-translate-y-1.5 hover:shadow-lg ${item.tint}`}
+                >
+                  <div>
+                    <div
+                      className={`inline-flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br ${item.gradient} text-white shadow-sm`}
+                    >
+                      <CheckCircle2 className="h-5 w-5" />
+                    </div>
+                    <h3 className="mt-4 font-display text-lg font-bold text-slate-950">{item.title}</h3>
+                    <p className="mt-2 text-sm leading-relaxed text-slate-700">{item.desc}</p>
                   </div>
-                  <h3 className="mt-4 font-display text-lg font-bold text-slate-950">{item.title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-slate-700">{item.desc}</p>
+                  <p className="mt-5 border-t border-slate-200/70 pt-3.5 text-xs font-bold text-slate-900">
+                    {item.metric}
+                  </p>
                 </div>
-                <p className="mt-5 border-t border-slate-200/70 pt-3.5 text-xs font-bold text-slate-900">
-                  {item.metric}
-                </p>
-              </div>
+              </Reveal>
             ))}
           </div>
         </div>
