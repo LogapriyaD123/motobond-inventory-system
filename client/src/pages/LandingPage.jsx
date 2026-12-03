@@ -21,7 +21,11 @@ import {
 } from 'lucide-react';
 import SeoHead from '../components/SeoHead';
 import { AnimatedCounter, InfiniteMarquee, Reveal } from '../components/Motion';
-import { AnimatedDonutChart, AnimatedStockMovementChart } from '../components/Charts';
+import {
+  AnimatedDonutChart,
+  AnimatedRadarPerformanceChart,
+  AnimatedStockMovementChart,
+} from '../components/Charts';
 import {
   AnimatedQualityGaugeGraphic,
   AnimatedSlittingMachineGraphic,
@@ -612,6 +616,9 @@ export default function LandingPage({ showToast }) {
               </Reveal>
               <Reveal delay={120}>
                 <AnimatedDonutChart categoryBreakdown={chartData.categoryBreakdown} />
+              </Reveal>
+              <Reveal delay={180} className="lg:col-span-2">
+                <AnimatedRadarPerformanceChart />
               </Reveal>
             </div>
           </div>

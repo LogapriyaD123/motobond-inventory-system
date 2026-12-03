@@ -326,3 +326,263 @@ export function AnimatedCategoryBarChart({ categoryBreakdown = [] }) {
     </div>
   );
 }
+
+/**
+ * High-Tech 6-Axis Radar / Spider Performance HUD Chart
+ */
+export function AnimatedRadarPerformanceChart() {
+  const [hoveredAxis, setHoveredAxis] = useState(null);
+
+  const axes = [
+    { label: 'Lot Traceability', score: 99, detail: 'Unique MB-R-xxxxx IDs on 100% of rolls' },
+    { label: 'Shear Strength', score: 94, detail: 'High-cohesion OEM exterior & trim grade' },
+    { label: 'Thermal Spec', score: 92, detail: 'Up to 180°C paint booth stability' },
+    { label: 'Slitting Precision', score: 97, detail: 'Exact-metre cut & shelf return' },
+    { label: 'Vendor SLA', score: 91, detail: '12 multi-sourced industrial suppliers' },
+    { label: 'Zero-Waste Yield', score: 95, detail: 'Partial rolls retained & tracked' },
+  ];
+
+  const cx = 135;
+  const cy = 125;
+  const maxR = 82;
+
+  const getPoint = (idx, pct) => {
+    const angle = (Math.PI * 2 * idx) / axes.length - Math.PI / 2;
+    const r = (pct / 100) * maxR;
+    return {
+      x: cx + r * Math.cos(angle),
+      y: cy + r * Math.sin(angle),
+      lx: cx + (maxR + 24) * Math.cos(angle),
+      ly: cy + (maxR + 18) * Math.sin(angle),
+    };
+  };
+
+  const polyPoints = axes
+    .map((a, i) => {
+      const p = getPoint(i, a.score);
+      return `${p.x.toFixed(1)},${p.y.toFixed(1)}`;
+    })
+    .join(' ');
+
+  return (
+    <div className="relative overflow-hidden rounded-2xl border border-indigo-400/25 bg-gradient-to-br from-[#070A1A] via-[#0E1330] to-[#081C24] p-5 text-white shadow-xl">
+      <div className="flex items-center justify-between border-b border-white/10 pb-3">
+        <div>
+          <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-cyan-300">
+            Engineering Radar Telemetry
+          </span>
+          <h3 className="mt-0.5 font-display text-base font-bold text-white">
+            6-Axis Automotive Quality Index
+          </h3>
+        </div>
+        <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/20 px-2.5 py-1 text-[11px] font-semibold text-emerald-300">
+          <span className="h-2 w-2 animate-ping rounded-full bg-emerald-400" />
+          94.7% Avg
+        </span>
+      </div>
+
+      <div className="mt-4 flex flex-col items-center gap-4 sm:flex-row">
+        <svg viewBox="0 0 270 250" className="w-60 shrink-0 overflow-visible">
+          <defs>
+            <linearGradient id="radarPolyGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stopColor="#6366F1" stopOpacity="0.5" />
+              <stop offset="100%" stopColor="#10B981" stopOpacity="0.45" />
+            </linearGradient>
+          </defs>
+
+          {/* Concentric Hex Rings */}
+          {[25, 50, 75, 100].map((lvl) => {
+            const pts = axes
+              .map((_, i) => {
+                const p = getPoint(i, lvl);
+                return `${p.x.toFixed(1)},${p.y.toFixed(1)}`;
+              })
+              .join(' ');
+            return (
+              <polygon
+                key={lvl}
+                points={pts}
+                fill="none"
+                stroke="#334155"
+                strokeOpacity="0.6"
+                strokeWidth="1"
+              />
+            );
+          })}
+
+          {/* Rotating Radar Scanner Beam */}
+          <line
+            x1={cx}
+            y1={cy}
+            x2={cx}
+            y2={cy - maxR}
+            stroke="#34D399"
+            strokeOpacity="0.45"
+            strokeWidth="2"
+            className="animate-spin-slow"
+            style={{ transformOrigin: `${cx}px ${cy}px` }}
+          />
+
+          {/* Axis Spokes */}
+          {axes.map((a, i) => {
+            const p = getPoint(i, 100);
+            return (
+              <line
+                key={a.label}
+                x1={cx}
+                y1={cy}
+                x2={p.x}
+                y2={p.y}
+                stroke="#475569"
+                strokeOpacity="0.5"
+                strokeWidth="1"
+              />
+            );
+          })}
+
+          {/* Performance Polygon */}
+          <polygon
+            points={polyPoints}
+            fill="url(#radarPolyGrad)"
+            stroke="#34D399"
+            strokeWidth="2.2"
+          />
+
+          {/* Interactive Vertex Nodes */}
+          {axes.map((a, i) => {
+            const p = getPoint(i, a.score);
+            const active = hoveredAxis === i;
+            return (
+              <g
+                key={a.label}
+                onMouseEnter={() => setHoveredAxis(i)}
+                onMouseLeave={() => setHoveredAxis(null)}
+                className="cursor-pointer"
+              >
+                <circle
+                  cx={p.x}
+                  cy={p.y}
+                  r={active ? 7 : 4.5}
+                  fill="#10B981"
+                  stroke="#FFFFFF"
+                  strokeWidth="2"
+                />
+                <text
+                  x={p.lx}
+                  y={p.ly}
+                  textAnchor="middle"
+                  fill={active ? '#34D399' : '#CBD5E1'}
+                  fontSize="8.5"
+                  fontWeight="700"
+                >
+                  {a.label.split(' ')[0]}
+                </text>
+              </g>
+            );
+          })}
+        </svg>
+
+        <div className="w-full flex-1 space-y-2">
+          {axes.map((a, idx) => (
+            <div
+              key={a.label}
+              onMouseEnter={() => setHoveredAxis(idx)}
+              onMouseLeave={() => setHoveredAxis(null)}
+              className={`cursor-pointer rounded-xl border px-3 py-2 text-xs transition ${
+                hoveredAxis === idx
+                  ? 'border-emerald-400/60 bg-emerald-500/15'
+                  : 'border-white/10 bg-white/5 hover:bg-white/10'
+              }`}
+            >
+              <div className="flex items-center justify-between">
+                <span className="font-semibold text-white">{a.label}</span>
+                <span className="font-bold tabular-nums text-emerald-300">{a.score}%</span>
+              </div>
+              <p className="mt-0.5 text-[10px] text-slate-400">{a.detail}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/**
+ * High-Tech Segmented Roll & Stock Health Telemetry Bar
+ */
+export function RollHealthDistributionChart({ metrics }) {
+  if (!metrics) return null;
+
+  const healthySkus = Math.max(0, (metrics.totalProducts || 0) - (metrics.lowStockCount || 0));
+  const lowOnlySkus = Math.max(0, (metrics.lowStockCount || 0) - (metrics.outOfStockCount || 0));
+  const outSkus = metrics.outOfStockCount || 0;
+  const totalSkus = Math.max(1, metrics.totalProducts || 1);
+
+  const healthyPct = Math.round((healthySkus / totalSkus) * 100);
+  const lowPct = Math.round((lowOnlySkus / totalSkus) * 100);
+  const outPct = Math.max(0, 100 - healthyPct - lowPct);
+
+  return (
+    <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h3 className="font-display text-base font-bold text-slate-950">
+            Catalog Stock Health &amp; Roll Integrity Telemetry
+          </h3>
+          <p className="text-xs text-slate-500">
+            Real-time SKU readiness across {metrics.totalProducts} active automotive tape products
+          </p>
+        </div>
+        <span className="rounded-full bg-emerald-50 px-3 py-1 text-xs font-bold text-emerald-700">
+          {healthyPct}% Optimal
+        </span>
+      </div>
+
+      {/* Segmented Animated Progress Bar */}
+      <div className="mt-4 flex h-4 w-full overflow-hidden rounded-full bg-slate-100 p-0.5">
+        <div
+          className="h-full rounded-l-full bg-gradient-to-r from-emerald-500 to-teal-500 transition-all duration-700"
+          style={{ width: `${healthyPct}%` }}
+          title={`Healthy SKUs: ${healthySkus}`}
+        />
+        <div
+          className="h-full bg-amber-400 transition-all duration-700"
+          style={{ width: `${lowPct}%` }}
+          title={`Low Stock SKUs: ${lowOnlySkus}`}
+        />
+        <div
+          className="h-full rounded-r-full bg-rose-500 transition-all duration-700"
+          style={{ width: `${outPct}%` }}
+          title={`Out of Stock SKUs: ${outSkus}`}
+        />
+      </div>
+
+      <div className="mt-4 grid grid-cols-2 gap-3 text-xs sm:grid-cols-4">
+        <div className="rounded-xl bg-emerald-50/70 p-3">
+          <span className="text-slate-600">Healthy SKUs</span>
+          <p className="mt-0.5 font-display text-lg font-bold tabular-nums text-emerald-700">
+            {healthySkus}
+          </p>
+        </div>
+        <div className="rounded-xl bg-amber-50/70 p-3">
+          <span className="text-slate-600">Low Stock</span>
+          <p className="mt-0.5 font-display text-lg font-bold tabular-nums text-amber-700">
+            {lowOnlySkus}
+          </p>
+        </div>
+        <div className="rounded-xl bg-rose-50/70 p-3">
+          <span className="text-slate-600">Out of Stock</span>
+          <p className="mt-0.5 font-display text-lg font-bold tabular-nums text-rose-700">
+            {outSkus}
+          </p>
+        </div>
+        <div className="rounded-xl bg-slate-100 p-3">
+          <span className="text-slate-600">Damaged Excl.</span>
+          <p className="mt-0.5 font-display text-lg font-bold tabular-nums text-slate-800">
+            {metrics.damagedRollsCount} rolls
+          </p>
+        </div>
+      </div>
+    </div>
+  );
+}

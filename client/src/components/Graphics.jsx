@@ -274,6 +274,8 @@ export function AutomotiveBlueprintGraphic({ activeZone, onSelectZone }) {
 
   return (
     <div className="relative overflow-hidden rounded-3xl border border-indigo-400/25 bg-gradient-to-br from-[#060714] via-[#111536] to-[#081D26] p-6 text-white shadow-2xl">
+      {/* High-Tech Laser Scan Beam */}
+      <div className="animate-scan-sweep pointer-events-none absolute inset-y-0 left-0 w-24 bg-gradient-to-r from-transparent via-cyan-400/15 to-transparent" />
       <div
         className="pointer-events-none absolute inset-0 opacity-30"
         style={{

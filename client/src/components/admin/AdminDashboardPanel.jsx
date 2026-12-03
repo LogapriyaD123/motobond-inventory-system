@@ -14,7 +14,9 @@ import { AnimatedCounter } from '../Motion';
 import {
   AnimatedCategoryBarChart,
   AnimatedDonutChart,
+  AnimatedRadarPerformanceChart,
   AnimatedStockMovementChart,
+  RollHealthDistributionChart,
 } from '../Charts';
 
 export default function AdminDashboardPanel({
@@ -240,8 +242,17 @@ export default function AdminDashboardPanel({
         </div>
       </div>
 
-      {/* Category Shelf Length Bar Chart */}
-      <AnimatedCategoryBarChart categoryBreakdown={categoryBreakdown} />
+      {/* Category Shelf Length Bar Chart & Roll Health */}
+      <div className="grid gap-6 lg:grid-cols-12">
+        <div className="lg:col-span-7">
+          <AnimatedCategoryBarChart categoryBreakdown={categoryBreakdown} />
+        </div>
+        <div className="lg:col-span-5">
+          <AnimatedRadarPerformanceChart />
+        </div>
+      </div>
+
+      <RollHealthDistributionChart metrics={metrics} />
 
       {/* Recent Stock Movements */}
       <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
